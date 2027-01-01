@@ -12,7 +12,7 @@ adb uninstall $package >/dev/null 2>&1 || true
 adb install -r "$app"
 adb install -r "$tests"
 adb logcat -c || true
-adb shell am instrument -w -r \
+timeout 600 adb shell am instrument -w -r \
   -e additionalTestOutputDir "$folder" \
   -e androidx.benchmark.suppressErrors EMULATOR,LOW-BATTERY \
   "$@" "$runner" | tee /tmp/instrument.txt | grep -Ev "^INSTRUMENTATION_STATUS: (id|numtests|current|test_)" || true

@@ -3,6 +3,7 @@ package com.jodmdia.numberfillin.device
 import android.graphics.Point
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
@@ -14,6 +15,11 @@ const val APP = "com.jodmdia.numberfillin"
 /** Uses the app like a player. Finds things by what is written on the screen, in English. */
 class AppRobot {
     val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+
+    init {
+        // An animated ad never lets the screen come to rest, so do not wait long for that.
+        Configurator.getInstance().waitForIdleTimeout = 500
+    }
 
     fun shell(command: String): String = device.executeShellCommand(command)
 
