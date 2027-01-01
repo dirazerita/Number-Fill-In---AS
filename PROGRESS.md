@@ -100,7 +100,55 @@ Home, Library (size and level), Play, Result, Calendar, Statistics, Settings, Ho
 
 ## Test results
 
-Filled in per phase below.
+Everything ran on GitHub Actions on 1 and 2 January 2027, on commit `f11402b`. Logs: [ci](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53171333855), [release-check](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53171333788).
+
+| Check | Result |
+| --- | --- |
+| `gradlew clean assembleDebug` in a fresh clone, `local.properties` with only `sdk.dir` | passed |
+| `gradlew help --warning-mode=all` | no deprecation message; the second run reused the configuration cache |
+| `gradlew lint`, all modules | passed, no errors |
+| `gradlew test`, engine, 40 tests | passed |
+| `gradlew test`, data, 8 tests | passed |
+| `gradlew test`, ads, 17 tests | passed |
+| `gradlew test`, contrast of all themes | passed, text at least 4.5 to 1 |
+| `gradlew test`, app, 60 tests: rules of play, view model, translations, layout, screenshots, print pages | passed, pictures compared with `app/src/test/screenshots` |
+| `gradlew assembleRelease` without the owner's values | refused, with a list of what is missing |
+| `gradlew assembleRelease bundleRelease` with a throwaway key and made-up ad IDs, R8 on | passed |
+| Google's sample publisher number in the release APK and App Bundle | not found |
+| 16 KB memory pages | APK aligned, all native libraries use 16 KB segments |
+| Size | 4.9 MB APK for all devices, 4.5 MB download. The limit was 25 MB |
+| Release APK on an Android 16 emulator, **airplane mode**: every page opens, hint explains before it places, undo and redo, rotation, stopped right after a move | 5 of 5 passed |
+| The same five tests with Google's sample ads and a network | 5 of 5 passed |
+| Google's sample banner below the number list | shown ("Test Ad") |
+| Cold start of the release APK on the emulator | 1.13 s median of 8. The limit is 1.5 s on a mid-range phone |
+| Baseline profile | recorded on the emulator, `app/src/main/baseline-prof.txt` |
+| Permissions | the app asks for none at run time, so there is none to deny. The printer page opens Android's own print screen |
+
+Not tested by a machine: interstitial, rewarded, native and app open ads on a screen (their rules are unit tested, the code compiles against the SDK), the consent form in Europe (needs your AdMob message), TalkBack by ear, real printers, real phones, tablets and foldables.
+
+On the emulator the tests first failed for reasons of their own (they read the screen while it was still changing). They also showed two real points, both fixed: the grid was only described to TalkBack and not to other accessibility services, and rows on the home page moved while it was loading.
+
+Mistakes that the tests found, all fixed: quick moves could be stored out of order; text was black on the dark page; the release shrinker stopped on a class that Play's review library does not ship; day numbers, level tabs and some words were cut off at 200% font.
+
+## Acceptance criteria
+
+| Criterion | Met | Evidence |
+| --- | --- | --- |
+| Every shipped puzzle has exactly one solution | yes | `ShippedPuzzlesTest`: 4,800 puzzles loaded, 0 exceptions |
+| 1,000 puzzles from random seeds pass the same test | yes | `GeneratorTest` |
+| 13 × 13 Medium in under 2 s on a mid-range device | on the test machines | 0.4 ms median and 2.8 ms at worst on the build machine; on the Android 16 emulator 3.5 ms median and 68 ms at worst. A real mid-range phone is on the owner's list |
+| No Easy puzzle needs look-ahead, levels are clearly apart | yes | `tools/puzzle-report.md`: numbers to compare at once are 0, 4 to 6, 8 to 12, and 16 or more (or a look-ahead). `ShippedPuzzlesTest` checks the level of every puzzle |
+| Killing the app loses no move | yes | `GameRepositoryTest` reopens the database after every single move, `PlayViewModelTest` after quick moves, `EndToEndTest.killedAppKeepsEveryMove` stops the installed release build right after the last tap |
+| Play screen at 200% font on a 360 dp phone and a 10-inch tablet | yes | `play_phone_font200`, `play_phone_font200_large_print`, `play_tablet_font200`; `LayoutTest` adds all screens in all languages |
+| Fresh clone with only `sdk.dir` passes `clean assembleDebug` | yes | job `debug`, step `assembleDebug` |
+| AGP in the range of the latest stable Android Studio, no alpha, beta or RC | yes | version table above: AGP 9.5.3, Studio supports 7.1 to 9.5 |
+| Wrapper files committed, `OPEN_IN_ANDROID_STUDIO.md` matches the project | yes | `gradlew`, `gradlew.bat`, `gradle/wrapper/*`; the file |
+| Manual Android Studio check is asked for | yes | "Needs owner check", number 1. Android Studio has not been opened |
+| `test lint assembleDebug`, and `assembleRelease bundleRelease` with test values | yes | runs above |
+| Works in airplane mode, apart from ads | yes | `EndToEndTest` on the release build with airplane mode on |
+| `AdPolicy` tests cover every hard limit | yes | `AdPolicyTest`, 15 tests, one or more for each limit |
+| No sample ad ID in the release build | yes | search through the unpacked APK and App Bundle |
+| All languages complete, no English left over | yes | `TranslationTest` for all nine; native speakers should still read them |
 
 ## Needs owner check
 
@@ -109,7 +157,7 @@ Only you can do or decide these. Nothing else is waiting.
 **To confirm**
 
 1. **Android Studio.** Open the project folder in Android Studio Rabbit 3, wait for sync, press Run. Nobody has done this yet: the builds here ran on the command line. Please tell me if sync shows an error or a warning.
-2. **A real mid-range phone.** Measure the cold start and open a new 13 × 13 puzzle. The numbers above come from a computer and an emulator.
+2. **A real mid-range phone.** Measure the cold start and open a new 13 × 13 puzzle. The numbers above come from a computer and an emulator. Look at all five ad formats there as well: a debug build shows Google's sample ads.
 3. **TalkBack on a real device.** Labels, roles and reading order are in the code and partly tested, but no person has listened to them.
 4. **Translations.** German, French, Dutch, Spanish, Italian, Brazilian Portuguese and Japanese should be read by native speakers, in the app and in `release/store-listing-*.md`.
 5. **The name "Kriss Kross".** It is in the store title. Check that you may use it in every launch country.
@@ -126,3 +174,4 @@ Only you can do or decide these. Nothing else is waiting.
 
 11. This repository is public. It holds no keys, but anyone can read the source. Change it under Settings on GitHub if you do not want that.
 12. The work is on the branch `claude/number-fill-in-jycab8`. The repository has no `main` branch yet.
+13. The first build writes the database schema to `core/data/schemas`. Commit that file, because later database changes need it for their migrations.
