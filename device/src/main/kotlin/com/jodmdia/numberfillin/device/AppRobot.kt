@@ -88,26 +88,27 @@ class AppRobot {
     }
 
     /**
-     * Taps cells until [count] numbers were placed. Any number that fits will do: these tests are about
-     * storage and handling, the engine tests are about being right.
+     * Places [count] numbers and waits for each one to stand in the grid. Any number that fits will do:
+     * these tests are about storage and handling, the engine tests are about being right.
      */
-    fun placeNumbers(count: Int) {
-        var placed = 0
-        val grid = tag("grid").visibleBounds
-        val cell = grid.width() / 9
-        for (row in 0 until 9) for (column in 0 until 9) {
-            if (placed == count) return
-            device.click(grid.left + column * cell + cell / 2, grid.top + row * cell + cell / 2)
-            device.waitForIdle()
-            val fitting = device.wait(Until.findObject(By.desc(Pattern.compile("[0-9 ]+, fits the marked space"))), 400) ?: continue
-            fitting.click()
-            device.waitForIdle()
-            placed++
-        }
-        check(placed == count) { "Only $placed of $count numbers could be placed" }
+    fun placeNumbers(count: Int) = repeat(count) {
+        val before = digits()
+        tapFittingNumber()
+        check(digitsAfter(before).size > before.size) { "The number did not arrive. Grid: $before" }
     }
 
-    fun center(): Point = Point(device.displayWidth / 2, device.displayHeight / 2)
+    /** Selects an open space, taps a number that fits it and returns at once. */
+    fun tapFittingNumber() {
+        for (cell in device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, empty"))).map { it.visibleCenter }) {
+            device.click(cell.x, cell.y)
+            // The words for screen readers follow the picture with a short delay.
+            Thread.sleep(600)
+            val fitting = device.findObject(By.desc(Pattern.compile("[0-9 ]+, fits the marked space"))) ?: continue
+            fitting.click()
+            return
+        }
+        error("No number fits anywhere")
+    }
 
     companion object {
         const val TIMEOUT = 15_000L

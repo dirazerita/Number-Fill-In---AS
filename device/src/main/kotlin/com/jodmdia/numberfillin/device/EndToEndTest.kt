@@ -31,7 +31,7 @@ class EndToEndTest {
         app.placeNumbers(3)
         val three = app.digits()
         assertTrue(three.isNotEmpty())
-        app.placeNumbers(1)
+        app.tapFittingNumber()
         // No pause: the process dies right after the last tap has reached the app.
         app.kill()
         app.launch()
