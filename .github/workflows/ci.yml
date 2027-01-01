@@ -21,6 +21,11 @@ jobs:
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: assembleDebug
         run: env -u ANDROID_HOME -u ANDROID_SDK_ROOT ./gradlew clean assembleDebug
+      - name: no deprecated Gradle features, and the configuration cache is reused
+        run: |
+          ./gradlew help --warning-mode=all | tee /tmp/help.txt
+          ./gradlew help --warning-mode=all | grep "Reusing configuration cache"
+          if grep -i "deprecated" /tmp/help.txt; then exit 1; fi
       - name: lint
         run: ./gradlew lint || (find . -name "lint-results*.txt" -exec cat {} +; exit 1)
 

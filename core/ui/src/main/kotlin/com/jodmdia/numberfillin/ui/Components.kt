@@ -47,10 +47,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/** Title line of a page: a heading between the back arrow and the page's own actions, closed by a thin rule. */
 /** From this font scale on, things that stand side by side move below each other. */
 const val LARGE_TEXT = 1.5f
 
+/** Title line of a page: a heading between the back arrow and the page's own actions, closed by a thin rule. */
 @Composable
 fun PageHeader(
     title: String,
