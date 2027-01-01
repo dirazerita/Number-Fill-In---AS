@@ -9,6 +9,7 @@ import com.jodmdia.numberfillin.engine.Puzzle
 import com.jodmdia.numberfillin.engine.PuzzleId
 import com.jodmdia.numberfillin.engine.Streak
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -66,8 +67,8 @@ class GameRepository @Inject constructor(
     fun today(): LocalDate = LocalDate.now(clock)
 
     suspend fun open(id: PuzzleId): Game {
-        // Wait for writes that are still on their way, for example after a quick reopen.
-        writes.withLock { }
+        // For example after a quick reopen.
+        finishWrites()
         val puzzle = source.puzzle(id)
         val stored = dao.progress(id.key)
         val game = if (stored == null) {
@@ -124,7 +125,15 @@ class GameRepository @Inject constructor(
         dao.restart(fresh.toEntity(clock.millis(), finished = false).copy(removed = removed, filledPercent = 0))
     }
 
-    private fun write(action: suspend () -> Unit): Job = scope.launch { writes.withLock { action() } }
+    /** Returns when everything that was handed over so far is stored. */
+    suspend fun finishWrites() = writes.withLock { }
+
+    /**
+     * Writes one after the other, in the order of the calls. UNDISPATCHED makes each write queue up
+     * before this function returns; the lock lets them through in that order.
+     */
+    private fun write(action: suspend () -> Unit): Job =
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { writes.withLock { action() } }
 
     private fun Game.toEntity(now: Long, finished: Boolean) = ProgressEntity(
         puzzle = id.key,

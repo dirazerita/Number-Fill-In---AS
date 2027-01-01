@@ -57,6 +57,7 @@ class PlayViewModelTest {
     private val clock = Clock.systemDefaultZone()
     private lateinit var database: PuzzleDatabase
     private lateinit var scope: CoroutineScope
+    private lateinit var games: GameRepository
     private val files = ArrayList<File>()
     private val main = UnconfinedTestDispatcher()
 
@@ -81,7 +82,7 @@ class PlayViewModelTest {
 
     private fun viewModel(puzzle: String = "9-E-1", ads: AdsManager = NoOpAdsManager()): PlayViewModel {
         val dao = database.puzzles()
-        val games = GameRepository(dao, PuzzleSource(context, dao, Dispatchers.Default), clock, scope)
+        games = GameRepository(dao, PuzzleSource(context, dao, Dispatchers.Default), clock, scope)
         val file = File.createTempFile("settings", ".preferences_pb").also { it.delete(); files += it }
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(scope = scope) { file })
         return PlayViewModel(
@@ -132,8 +133,8 @@ class PlayViewModelTest {
         for (slot in 0..6) model.fill(slot)
         model.undo()
         val before = model.state.value!!
-        // Wait for the last write only, then throw the process away.
-        withTimeout(10_000) { while (database.puzzles().progress("9-E-1")?.cursor != before.session.cursor) delay(10) }
+        // The last write reaches the file, then the process is gone.
+        withTimeout(10_000) { games.finishWrites() }
         scope.cancel()
         database.close()
         open()

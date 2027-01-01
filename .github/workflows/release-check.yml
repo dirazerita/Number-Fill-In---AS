@@ -1,0 +1,84 @@
+# Proves the release build without the owner's values: throwaway key, made-up ad IDs. Nothing is published.
+name: release-check
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths-ignore: ["**.md", "release/**", "app/src/test/**"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: local.properties with sdk.dir only
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: a release without the owner's values is refused
+        run: |
+          if ./gradlew :app:assembleRelease > /tmp/refused.txt 2>&1; then echo "It was built, which is wrong"; exit 1; fi
+          grep -A14 "A release build needs" /tmp/refused.txt
+      - name: throwaway values
+        run: |
+          password=$(openssl rand -hex 16); echo "::add-mask::$password"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/throwaway.jks" -storepass "$password" -alias test -keyalg RSA -keysize 2048 -validity 2 -dname "CN=CI"
+          {
+            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/throwaway.jks"
+            echo "RELEASE_STORE_PASSWORD=$password"
+            echo "RELEASE_KEY_ALIAS=test"
+            echo "RELEASE_KEY_PASSWORD=$password"
+            echo "ADMOB_APP_ID=ca-app-pub-0000000000000000~0000000000"
+            for name in BANNER INTERSTITIAL REWARDED NATIVE APP_OPEN; do echo "ADMOB_${name}_ID=ca-app-pub-0000000000000000/0000000001"; done
+            echo "PRIVACY_POLICY_URL=https://example.com/privacy"
+          } >> "$GITHUB_ENV"
+      - name: assembleRelease bundleRelease
+        run: ./gradlew :app:assembleRelease :app:bundleRelease
+      - name: benchmark build and device tests
+        run: ./gradlew :app:assembleBenchmark :device:assembleBenchmark
+      - name: look inside the release files
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=app/build/outputs/apk/release/app-release.apk; aab=app/build/outputs/bundle/release/app-release.aab
+          ls -l $apk $aab app/build/outputs/apk/benchmark/*.apk device/build/outputs/apk/benchmark/*.apk
+          "$tools/apksigner" verify --print-certs $apk | head -3
+          "$tools/aapt2" dump badging $apk | grep -E "^package|sdkVersion|uses-permission|targetSdk|debuggable"
+          for file in $apk $aab; do
+            rm -rf /tmp/inside; mkdir /tmp/inside; unzip -q $file -d /tmp/inside
+            if grep -rl "3940256099942544" /tmp/inside; then echo "RESULT: sample ad ID found in $file"; exit 1; fi
+            echo "RESULT: no Google sample ad ID in $file"
+          done
+          "$tools/zipalign" -c -P 16 4 $apk && echo "RESULT: libraries are aligned for 16 KB pages"
+          find /tmp/inside -name "*.so" -exec sh -c 'echo "$1 $(readelf -lW "$1" | awk "/LOAD/{print \$NF}" | sort -u | tr "\n" " ")"' _ {} \;
+          curl -sSfL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          java -jar /tmp/bundletool.jar build-apks --bundle=$aab --output=/tmp/app.apks --ks="$RELEASE_STORE_FILE" --ks-pass="pass:$RELEASE_STORE_PASSWORD" --ks-key-alias=test --key-pass="pass:$RELEASE_STORE_PASSWORD"
+          echo "RESULT: download size in bytes, smallest and largest device:"; java -jar /tmp/bundletool.jar get-size total --apks=/tmp/app.apks
+      - name: start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          scripts/start-emulator.sh 36 pixel_6
+      - name: release build, end to end, airplane mode
+        run: |
+          adb shell cmd connectivity airplane-mode enable
+          scripts/device-tests.sh app/build/outputs/apk/release/app-release.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out1 -e class com.jodmdia.numberfillin.device.EndToEndTest
+      - name: release build, start-up time
+        if: always()
+        run: scripts/device-tests.sh app/build/outputs/apk/release/app-release.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out2 -e class com.jodmdia.numberfillin.device.StartupTest
+      - name: build with Google's sample ads, network on
+        if: always()
+        run: |
+          adb shell cmd connectivity airplane-mode disable; sleep 10
+          scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out3 -e class com.jodmdia.numberfillin.device.EndToEndTest
+          adb logcat -d -v brief | grep -iE "Ads|UserMessagingPlatform" | tail -40 || true
+      - name: record the baseline profile
+        if: always()
+        run: |
+          scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out4 -e class com.jodmdia.numberfillin.device.BaselineProfileGenerator
+          find /tmp/out4 -name "*.txt" | xargs wc -l
+          echo "PROFILE-BEGIN"; cat $(find /tmp/out4 -name "*baseline-prof.txt" | head -1) | grep -E "jodmdia" | xz -9 | base64 -w 180; echo "PROFILE-END"

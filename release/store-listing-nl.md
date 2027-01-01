@@ -1,8 +1,8 @@
 # Store listing nl
 
-## Title (27 of 30 characters)
+## Title (26 of 30 characters)
 
-Getallen invoegen: Kriskras
+Getallen invoegen: puzzels
 
 ## Short description (74 of 80 characters)
 

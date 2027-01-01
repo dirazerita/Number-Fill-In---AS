@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -55,7 +57,7 @@ fun AppNavigation(
         }
     }
 
-    fun play(id: PuzzleId) = navigation.navigate(PlayRoute(id.key)) { launchSingleTop = true }
+    fun openPuzzle(id: PuzzleId) = navigation.navigate(PlayRoute(id.key)) { launchSingleTop = true }
 
     fun home() {
         navigation.popBackStack<HomeRoute>(inclusive = false)
@@ -64,7 +66,7 @@ fun AppNavigation(
     NavHost(
         navController = navigation,
         startDestination = HomeRoute,
-        modifier = Modifier.background(Page.colors.paper),
+        modifier = Modifier.background(Page.colors.paper).semantics { testTagsAsResourceId = true },
         enterTransition = { fadeIn(tween(FADE)) },
         exitTransition = { fadeOut(tween(FADE)) },
         popEnterTransition = { EnterTransition.None },
@@ -75,12 +77,12 @@ fun AppNavigation(
                 // First start: the practice puzzle stands in for the home page until it is left.
                 HowToScreen(onBack = onTutorialSeen, onStart = {
                     onTutorialSeen()
-                    play(PuzzleId.Pack(9, com.jodmdia.numberfillin.engine.Level.EASY, 1))
+                    openPuzzle(PuzzleId.Pack(9, com.jodmdia.numberfillin.engine.Level.EASY, 1))
                 })
             } else {
                 HomeRouteScreen(
                     object : HomeActions {
-                        override fun play(id: PuzzleId) = play(id)
+                        override fun play(id: PuzzleId) = openPuzzle(id)
                         override fun library(size: Int) = navigation.navigate(LibraryRoute(size))
                         override fun calendar() = navigation.navigate(CalendarRoute)
                         override fun statistics() = navigation.navigate(StatisticsRoute)
@@ -93,7 +95,7 @@ fun AppNavigation(
         composable<LibraryRoute> {
             LibraryRouteScreen(
                 onBack = navigation::navigateUp,
-                onPlay = ::play,
+                onPlay = ::openPuzzle,
                 onPrint = ::print,
                 nativeAd = { ads.NativeRow(it) },
             )
@@ -115,7 +117,7 @@ fun AppNavigation(
                 onHome = ::home,
             )
         }
-        composable<CalendarRoute> { CalendarRouteScreen(navigation::navigateUp, ::play) }
+        composable<CalendarRoute> { CalendarRouteScreen(navigation::navigateUp, ::openPuzzle) }
         composable<StatisticsRoute> { StatisticsRouteScreen(navigation::navigateUp) }
         composable<SettingsRoute> { SettingsRouteScreen(navigation::navigateUp, { navigation.navigate(LicencesRoute) }) }
         composable<LicencesRoute> { LicencesScreen(navigation::navigateUp) }

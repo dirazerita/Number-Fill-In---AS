@@ -81,6 +81,13 @@ android {
             manifestPlaceholders["admobAppId"] = ownerValue("ADMOB_APP_ID")
             if (ownerValue("RELEASE_STORE_FILE").isNotEmpty()) signingConfig = signingConfigs.getByName("release")
         }
+        // Like a release, but readable and with Google's sample ads. Used by :device to record the baseline profile.
+        create("benchmark") {
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            adIds.forEach { (name, sample) -> buildConfigField("String", name, "\"$sample\"") }
+            manifestPlaceholders["admobAppId"] = adIds.first().second
+        }
     }
 
     compileOptions {
@@ -100,7 +107,6 @@ android {
     testOptions.unitTests.isIncludeAndroidResources = true
 
     lint {
-        textReport = true
         warningsAsErrors = false
         abortOnError = true
         checkDependencies = true

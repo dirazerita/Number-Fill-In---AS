@@ -49,7 +49,7 @@ class LayoutTest(private val language: String) {
                 val results = ArrayList<TextLayoutResult>()
                 node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
                 val layout = results.firstOrNull() ?: continue
-                if (layout.hasVisualOverflow) problems += "${names[i]}: cut off: ${layout.layoutInput.text}"
+                cutOff(node, layout)?.let { problems += "${names[i]}: $it: ${layout.layoutInput.text}" }
             }
             val minimum = with(compose.density) { 48 * density } - 1f
             for (node in nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))) {
@@ -68,6 +68,24 @@ class LayoutTest(private val language: String) {
             }
         }
         assertEquals("$language:\n" + problems.joinToString("\n"), 0, problems.size)
+    }
+
+    /**
+     * What is wrong with a piece of text, or null. Not the same as hasVisualOverflow: for short text that
+     * is also true when the space offered was wider than the text.
+     */
+    private fun cutOff(node: SemanticsNode, layout: TextLayoutResult): String? {
+        val text = layout.layoutInput.text.text
+        val lines = 0 until layout.lineCount
+        if (lines.any { layout.isLineEllipsized(it) } || layout.multiParagraph.didExceedMaxLines) return "cut off"
+        if (layout.multiParagraph.height > node.size.height + 1) return "cut off at the bottom"
+        if (lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }) return "cut off at the side"
+        // Japanese may break anywhere. Elsewhere a break between two letters or digits splits a word.
+        val splitWord = language != "ja" && lines.drop(1).any {
+            val start = layout.getLineStart(it)
+            text[start].isLetterOrDigit() && text[start - 1].isLetterOrDigit()
+        }
+        return if (splitWord) "a word is split" else null
     }
 
     private fun spokenText(node: SemanticsNode): String {

@@ -70,6 +70,27 @@ class GameRepositoryTest {
     }
 
     @Test
+    fun `quick moves are stored in the order they were made`() = runBlocking {
+        repeat(10) { round ->
+            val id = PuzzleId.Pack(9, Level.EASY, round + 1)
+            val games = repository()
+            var game = games.open(id)
+            val slots = game.session.puzzle.pattern.slots
+            for (slot in slots.take(12)) {
+                val move = game.session.board.place(slot, game.session.puzzle.numberInSlot[slot.index], false) ?: continue
+                game = game.copy(session = game.session.play(move))
+                games.saveMove(game, move)
+            }
+            game = game.copy(session = game.session.undo())
+            games.saveState(game)
+            games.finishWrites()
+            val after = killAndReopen().open(id)
+            assertEquals(game.session.cursor, after.session.cursor)
+            assertEquals(game.session.board.entries, after.session.board.entries)
+        }
+    }
+
+    @Test
     fun `no move is lost when the app is killed after any move`() = runBlocking {
         val id = PuzzleId.Pack(9, Level.MEDIUM, 3)
         var repository = repository()

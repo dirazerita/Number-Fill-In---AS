@@ -18,6 +18,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FillIn.Starting">
 
+        <!-- Lets benchmarks measure the release build. Gives no access to data. -->
+        <profileable
+            android:shell="true"
+            tools:targetApi="29" />
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
