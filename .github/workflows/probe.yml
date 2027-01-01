@@ -1,0 +1,39 @@
+name: probe
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Versions
+        run: |
+          mkdir -p out; cd out
+          G=https://dl.google.com/dl/android/maven2
+          for a in com.android.tools.build:gradle androidx.hilt:hilt-lifecycle-viewmodel-compose androidx.room:room-runtime androidx.room:room-compiler androidx.datastore:datastore-preferences androidx.compose:compose-bom androidx.activity:activity-compose androidx.navigation:navigation-compose androidx.lifecycle:lifecycle-runtime-compose androidx.core:core-ktx androidx.core:core-splashscreen androidx.appcompat:appcompat com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk com.google.android.ump:user-messaging-platform com.google.firebase:firebase-bom com.google.gms:google-services com.google.firebase:firebase-crashlytics-gradle com.google.android.play:review-ktx androidx.test.ext:junit androidx.test:runner androidx.test:core androidx.test.espresso:espresso-core androidx.test.espresso:espresso-accessibility androidx.benchmark:benchmark-baseline-profile-gradle-plugin androidx.benchmark:benchmark-macro-junit4 androidx.profileinstaller:profileinstaller androidx.test.uiautomator:uiautomator androidx.sqlite:sqlite-bundled androidx.window:window androidx.compose.material3.adaptive:adaptive; do
+            g=${a%%:*}; n=${a##*:}
+            v=$(curl -sSL $G/$(echo $g|tr . /)/$n/maven-metadata.xml | grep -oE '<version>[^<]*' | sed 's/<version>//' | grep -viE 'alpha|beta|rc|dev|snapshot' | tail -3 | tr '\n' ' ')
+            echo "VER $a $v"
+          done | tee versions.txt
+          C=https://repo.maven.apache.org/maven2
+          for a in org.robolectric:robolectric org.jetbrains.kotlinx:kotlinx-coroutines-android org.jetbrains.kotlinx:kotlinx-serialization-json io.github.takahirom.roborazzi:roborazzi app.cash.paparazzi:paparazzi com.google.devtools.ksp:symbol-processing-api com.google.dagger:hilt-android junit:junit; do
+            g=${a%%:*}; n=${a##*:}
+            v=$(curl -sSL $C/$(echo $g|tr . /)/$n/maven-metadata.xml | grep -oE '<version>[^<]*' | sed 's/<version>//' | grep -viE 'alpha|beta|rc|dev|snapshot|-M' | tail -3 | tr '\n' ' ')
+            echo "VER $a $v"
+          done | tee -a versions.txt
+          ls $ANDROID_HOME $ANDROID_HOME/platforms $ANDROID_HOME/build-tools $ANDROID_HOME/licenses; ls -la /dev/kvm; nproc; free -g; java -version 2>&1
+      - name: Ads SDK API
+        run: |
+          cd out; G=https://dl.google.com/dl/android/maven2
+          curl -sSLO $G/com/google/android/libraries/ads/mobile/sdk/ads-mobile-sdk/1.7.0/ads-mobile-sdk-1.7.0.aar
+          mkdir a && (cd a && unzip -q ../ads-mobile-sdk-1.7.0.aar)
+          cat a/AndroidManifest.xml > ads-manifest.txt
+          (cd a && jar tf classes.jar | grep -E 'mobile/sdk/(MobileAds|common|banner|interstitial|rewarded|nativead|appopen|initialization)[^$]*\.class' | sed 's/\.class//;s#/#.#g' | xargs javap -cp classes.jar -public) > ads-api.txt
+          for p in $(curl -sSL $G/com/google/android/libraries/ads/mobile/sdk/ads-mobile-sdk/1.7.0/ads-mobile-sdk-1.7.0.pom | tee ads.pom | wc -l); do :; done
+          rm -rf a *.aar; wc -l *
+      - uses: actions/upload-artifact@v4
+        with: { name: out, path: out }
