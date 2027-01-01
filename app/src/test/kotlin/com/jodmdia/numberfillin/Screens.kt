@@ -37,7 +37,7 @@ object Screens {
 
     @Composable
     fun Play(state: PlayState, settings: Settings = Settings()) =
-        PlayScreen(state, settings, PlayActions.None, {}, {}, {}, {}, touchExploration = false, banner = bannerSpace)
+        PlayScreen(state, settings, PlayActions.None, {}, {}, {}, {}, accessibilityOn = false, banner = bannerSpace)
 
     private fun hint(technique: Technique, evidence: List<Int>): PlayState {
         val state = PlaySamples.middle()

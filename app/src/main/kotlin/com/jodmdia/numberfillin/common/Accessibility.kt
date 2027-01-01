@@ -10,19 +10,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 
-/** True while a screen reader such as TalkBack explores by touch. */
+/** True while an accessibility service runs: TalkBack, Switch Access, Voice Access. */
 @Composable
-fun rememberTouchExploration(): State<Boolean> {
+fun rememberAccessibilityOn(): State<Boolean> {
     val context = LocalContext.current
     val inspection = LocalInspectionMode.current
     val state = remember { mutableStateOf(false) }
     if (inspection) return state
     DisposableEffect(context) {
         val manager = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
-        state.value = manager.isTouchExplorationEnabled
-        val listener = AccessibilityManager.TouchExplorationStateChangeListener { state.value = it }
-        manager.addTouchExplorationStateChangeListener(listener)
-        onDispose { manager.removeTouchExplorationStateChangeListener(listener) }
+        state.value = manager.isEnabled
+        val listener = AccessibilityManager.AccessibilityStateChangeListener { state.value = it }
+        manager.addAccessibilityStateChangeListener(listener)
+        onDispose { manager.removeAccessibilityStateChangeListener(listener) }
     }
     return state
 }

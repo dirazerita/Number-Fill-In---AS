@@ -64,7 +64,7 @@ import com.jodmdia.numberfillin.common.ConfirmDialog
 import com.jodmdia.numberfillin.common.formatTime
 import com.jodmdia.numberfillin.common.packLabel
 import com.jodmdia.numberfillin.common.puzzleLabel
-import com.jodmdia.numberfillin.common.rememberTouchExploration
+import com.jodmdia.numberfillin.common.rememberAccessibilityOn
 import com.jodmdia.numberfillin.data.Settings
 import com.jodmdia.numberfillin.engine.Board
 import com.jodmdia.numberfillin.engine.PuzzleId
@@ -150,7 +150,7 @@ fun PlayScreen(
     onWatchAd: () -> Unit,
     modifier: Modifier = Modifier,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
-    touchExploration: Boolean = rememberTouchExploration().value,
+    accessibilityOn: Boolean = rememberAccessibilityOn().value,
     banner: @Composable (Modifier) -> Unit = {},
 ) {
     val gridView = remember(state.id) { GridView() }
@@ -177,7 +177,7 @@ fun PlayScreen(
             ),
             view = gridView,
             largePrint = settings.largePrint,
-            describeCell = if (touchExploration) cellDescriber(state.board) else null,
+            describeCell = if (accessibilityOn) cellDescriber(state.board) else null,
             onCellTap = actions::tapCell,
         )
     }
@@ -360,7 +360,7 @@ fun cellDescriber(board: Board): (Int) -> String {
 @Composable
 private fun PlayPhonePreview() {
     FillInTheme {
-        PlayScreen(PlaySamples.middle(), Settings(), PlayActions.None, {}, {}, {}, {}, touchExploration = false)
+        PlayScreen(PlaySamples.middle(), Settings(), PlayActions.None, {}, {}, {}, {}, accessibilityOn = false)
     }
 }
 
@@ -368,7 +368,7 @@ private fun PlayPhonePreview() {
 @Composable
 private fun PlayTabletPreview() {
     FillInTheme {
-        PlayScreen(PlaySamples.middle(), Settings(), PlayActions.None, {}, {}, {}, {}, touchExploration = false)
+        PlayScreen(PlaySamples.middle(), Settings(), PlayActions.None, {}, {}, {}, {}, accessibilityOn = false)
     }
 }
 
@@ -376,6 +376,6 @@ private fun PlayTabletPreview() {
 @Composable
 private fun PlayKeypadPreview() {
     FillInTheme(dark = true) {
-        PlayScreen(PlaySamples.middle().copy(keypad = true, cursor = 0, selectedSlot = 0), Settings(), PlayActions.None, {}, {}, {}, {}, touchExploration = false)
+        PlayScreen(PlaySamples.middle().copy(keypad = true, cursor = 0, selectedSlot = 0), Settings(), PlayActions.None, {}, {}, {}, {}, accessibilityOn = false)
     }
 }

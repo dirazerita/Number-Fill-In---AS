@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jodmdia.numberfillin.R
 import com.jodmdia.numberfillin.common.PageColumn
-import com.jodmdia.numberfillin.common.rememberTouchExploration
+import com.jodmdia.numberfillin.common.rememberAccessibilityOn
 import com.jodmdia.numberfillin.engine.Hint
 import com.jodmdia.numberfillin.engine.HintFinder
 import com.jodmdia.numberfillin.engine.Level
@@ -70,7 +70,7 @@ private val TutorialSaver = Saver<PlayState, List<Int>>(
 fun HowToScreen(onBack: () -> Unit, onStart: () -> Unit, modifier: Modifier = Modifier) {
     var state by rememberSaveable(stateSaver = TutorialSaver) { mutableStateOf(freshState()) }
     val next = remember(state.session) { HintFinder.find(state.board) as? Hint.Next }
-    val touch by rememberTouchExploration()
+    val touch by rememberAccessibilityOn()
 
     fun handle(result: TapResult) {
         when (result) {

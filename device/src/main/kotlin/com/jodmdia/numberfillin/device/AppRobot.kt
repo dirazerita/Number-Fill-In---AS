@@ -63,7 +63,7 @@ class AppRobot {
 
     fun scrollTo(label: String): UiObject2 {
         repeat(6) {
-            device.findObject(By.text(label))?.let { return it }
+            device.wait(Until.findObject(By.text(label)), 1_500)?.let { return it }
             device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.6f)
         }
         return text(label)
