@@ -10,7 +10,8 @@ say() { echo "$(date -u +%T) $*"; }
 # No licence is accepted here: without a terminal the install stops when one is missing.
 "$tools/sdkmanager" --install "emulator" "platform-tools" "$image" < /dev/null > /tmp/sdkmanager.txt 2>&1 || { tail -30 /tmp/sdkmanager.txt; exit 1; }
 say "installed"
-"$ANDROID_HOME/emulator/emulator" -version | head -1
+missing=$(LD_LIBRARY_PATH="$ANDROID_HOME/emulator/lib64:$ANDROID_HOME/emulator/lib64/qt/lib" ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless" | grep "not found" || true)
+[ -z "$missing" ] || { echo "Libraries that this machine lacks:"; echo "$missing"; }
 "$ANDROID_HOME/emulator/emulator" -accel-check || true
 echo no | "$tools/avdmanager" create avd --force -n test -k "$image" -d "$device" > /dev/null
 say "device made"
