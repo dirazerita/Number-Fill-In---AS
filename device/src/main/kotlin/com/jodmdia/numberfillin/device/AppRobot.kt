@@ -69,21 +69,22 @@ class AppRobot {
         return text(label)
     }
 
-    /** Numbers that the list shows as used, read from the words for screen readers. */
-    fun usedNumbers(): Set<String> {
-        val used = HashSet<String>()
-        val list = tag("number_list")
-        repeat(4) { list.scroll(Direction.UP, 1f) }
-        repeat(6) {
-            device.findObjects(By.desc(Pattern.compile("[0-9 ]+, used"))).forEach { used += it.contentDescription }
-            if (!tag("number_list").scroll(Direction.DOWN, 0.7f)) {
-                device.waitForIdle()
-                device.findObjects(By.desc(Pattern.compile("[0-9 ]+, used"))).forEach { used += it.contentDescription }
-                return used
-            }
-            device.waitForIdle()
+    /** The digits in the grid by place, read from the words for screen readers. Printed digits do not count. */
+    fun digits(): Map<String, Char> {
+        tag("grid")
+        device.waitForIdle()
+        return device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d")))
+            .associate { it.contentDescription.substringBefore(", digit") to it.contentDescription.last() }
+    }
+
+    /** The digits, once they are no longer [before]. */
+    fun digitsAfter(before: Map<String, Char>): Map<String, Char> {
+        repeat(20) {
+            val now = digits()
+            if (now != before) return now
+            Thread.sleep(250)
         }
-        return used
+        return before
     }
 
     /**

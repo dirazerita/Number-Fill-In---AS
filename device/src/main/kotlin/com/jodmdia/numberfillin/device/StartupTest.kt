@@ -17,12 +17,12 @@ class BaselineProfileGenerator {
     val rule = BaselineProfileRule()
 
     @Test
-    fun generate() = rule.collect(packageName = APP, includeInStartupProfile = true) {
+    fun generate() = rule.collect(packageName = APP) {
         val app = AppRobot()
         app.launch()
         app.skipTutorial()
         app.openFirstPuzzle()
-        if (app.usedNumbers().isEmpty()) app.placeNumbers(3)
+        if (app.digits().isEmpty()) app.placeNumbers(3)
         app.device.pressBack()
         app.device.pressBack()
     }

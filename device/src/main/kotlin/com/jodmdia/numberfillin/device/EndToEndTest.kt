@@ -28,39 +28,43 @@ class EndToEndTest {
     @Test
     fun killedAppKeepsEveryMove() {
         app.openFirstPuzzle()
-        app.placeNumbers(4)
+        app.placeNumbers(3)
+        val three = app.digits()
+        assertTrue(three.isNotEmpty())
+        app.placeNumbers(1)
         // No pause: the process dies right after the last tap has reached the app.
         app.kill()
         app.launch()
         app.text("Continue").click()
-        app.tag("grid")
-        assertEquals(4, app.usedNumbers().size)
+        val after = app.digits()
+        assertEquals("earlier moves", three, after.filterKeys { it in three })
+        assertTrue("the last move, $three, $after", after.size > three.size)
     }
 
     @Test
     fun rotationKeepsTheGrid() {
         app.openFirstPuzzle()
         app.placeNumbers(3)
-        val before = app.usedNumbers()
+        val before = app.digits()
+        assertTrue(before.isNotEmpty())
         app.device.setOrientationLandscape()
-        app.device.waitForIdle()
-        app.tag("grid")
-        assertEquals(before, app.usedNumbers())
+        assertEquals(before, app.digits())
         app.device.setOrientationNatural()
-        app.device.waitForIdle()
-        assertEquals(before, app.usedNumbers())
+        assertEquals(before, app.digits())
     }
 
     @Test
     fun undoTakesBackOneNumber() {
         app.openFirstPuzzle()
-        app.placeNumbers(2)
+        app.placeNumbers(1)
+        val one = app.digits()
+        app.placeNumbers(1)
+        val two = app.digits()
+        assertTrue(two.size > one.size)
         app.tap("Undo")
-        app.device.waitForIdle()
-        assertEquals(1, app.usedNumbers().size)
+        assertEquals(one, app.digitsAfter(two))
         app.tap("Redo")
-        app.device.waitForIdle()
-        assertEquals(2, app.usedNumbers().size)
+        assertEquals(two, app.digitsAfter(one))
     }
 
     @Test
@@ -68,9 +72,9 @@ class EndToEndTest {
         app.openFirstPuzzle()
         app.tap("Hint")
         assertTrue(app.sees("Hints left: 2"))
+        assertTrue(app.digits().isEmpty())
         app.text("Place the number").click()
-        app.device.waitForIdle()
-        assertEquals(1, app.usedNumbers().size)
+        assertTrue(app.digitsAfter(emptyMap()).isNotEmpty())
     }
 
     @Test

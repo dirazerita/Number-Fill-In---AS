@@ -84,15 +84,16 @@ jobs:
       - name: with Google's sample ads, network on
         run: |
           scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out3 -e class com.jodmdia.numberfillin.device.EndToEndTest
-      - name: what the ads and consent SDKs logged
-        if: always() && steps.emulator.outcome == 'success'
-        run: $ANDROID_HOME/platform-tools/adb logcat -d -v brief | grep -iE "Ads|UserMessagingPlatform" | tail -40 || true
-      - name: record the baseline profile
+      - name: a sample banner shows
         if: always() && steps.emulator.outcome == 'success'
         run: |
+          scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out5 -e class com.jodmdia.numberfillin.device.AdsTest
+      - name: record the baseline profile
+        if: always() && steps.emulator.outcome == 'success' && contains(github.event.head_commit.message, '[profile]')
+        run: |
           scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out4 -e class com.jodmdia.numberfillin.device.BaselineProfileGenerator
-          find /tmp/out4 -name "*.txt" | xargs wc -l
-          echo "PROFILE-BEGIN"; cat $(find /tmp/out4 -name "*baseline-prof.txt" | head -1) | grep -E "jodmdia" | xz -9 | base64 -w 180; echo "PROFILE-END"
+          profile=$(ls /tmp/out4/*-prof.txt | head -1)
+          echo "PROFILE-BEGIN"; grep "jodmdia" "$profile" | xz -9 | base64 -w 180; echo "PROFILE-END"
 
   release-on-device:
     needs: [release, test-build]
