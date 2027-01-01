@@ -5,16 +5,16 @@ Work started 1 January 2027. Work branch: `claude/number-fill-in-jycab8`.
 
 ## Phase checklist
 
-- [ ] **Phase 0, plan and empty project**
+- [x] **Phase 0, plan and empty project**
   - [x] Architecture, data model, screens and risks written down
   - [x] Versions checked against official sources
-  - [ ] `gradlew help` and `gradlew assembleDebug` succeed
-- [ ] **Phase 1, engine**
-- [ ] **Phase 2, core flow**
-- [ ] **Phase 3, remaining features**
-- [ ] **Phase 4, ads and consent**
-- [ ] **Phase 5, hardening**
-- [ ] **Phase 6, release pack**
+  - [x] `gradlew help` and `gradlew assembleDebug` succeed
+- [x] **Phase 1, engine**: patterns, fill, solver, grading, generator, 4,800 puzzles, report
+- [x] **Phase 2, core flow**: home, library, play, result, autosave with every move
+- [x] **Phase 3, remaining features**: daily puzzle, calendar, streak, statistics, settings, practice puzzle, printing, nine languages
+- [x] **Phase 4, ads and consent**: AdMob Next-Gen, UMP, `AdPolicy`, analytics, review prompt
+- [x] **Phase 5, hardening**: see "Test results"
+- [x] **Phase 6, release pack**: see `/release`
 
 ## Version table (checked 1 January 2027)
 
@@ -56,6 +56,11 @@ Every version above is a stable release. Google Maven and Maven Central metadata
 5a. **Levels.** Easy: digits that already stand in the grid are always enough. Medium: the player compares at most 6 open numbers of crossing slots at once. Hard: at most 12. Expert: more than 12, or a look-ahead of one. The ranges do not overlap. In practice dense number grids almost never need a look-ahead: 1 of the 1,200 Expert puzzles does.
 6. **Deterministic random numbers.** The engine has its own SplitMix64 generator, so the daily puzzle is the same on every device and in every Kotlin version. A test pins the output.
 
+7. **Font size on tight spots.** Headings get smaller rather than split a word, day numbers in the calendar grow to 140% at most because seven have to fit side by side, and the tool labels disappear when they do not fit (the icons keep their spoken names).
+8. **Writes in order.** Every change of a grid goes through one queue. A test with quick moves found that parallel writes could overtake each other.
+9. **Streak.** One missed day in any seven does not break it.
+10. **Firebase without a key.** Without `app/google-services.json` the app uses a no-op for statistics. With it, collection stays off until consent allows it.
+
 ## Architecture
 
 ```
@@ -65,6 +70,7 @@ Every version above is a stable release. Google Maven and Maven Central metadata
 :core:data   Room, DataStore, repositories, puzzle pack asset
 :core:engine pure Kotlin: patterns, fill, solver, grading, generator, codec, play state, hints, streak
 :tools       JVM command line: generatePuzzles
+:device      tests that drive an installed app: end to end, start-up time, baseline profile
 ```
 
 Dependencies point one way: app -> ads, data, ui -> engine.

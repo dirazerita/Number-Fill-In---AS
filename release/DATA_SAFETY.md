@@ -44,7 +44,11 @@ Puzzles and settings stay on the device. Under Play's definition that is not col
 
 ## Permissions in the merged manifest
 
-`INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `VIBRATE`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS` and similar entries that the SDKs add. None of them asks the user for anything. The exact list of the release build is in `PROGRESS.md`.
+Read from the release APK that CI built:
+
+`INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE`, and an internal permission of the app itself.
+
+The app needs only the first two. The rest comes from the ads and Firebase SDKs. None of them asks the user for anything. The app removes `READ_BASIC_PHONE_STATE`, which the ads SDK would add.
 
 **Advertising ID declaration** (App content > Advertising ID): Yes. Purposes: Advertising or marketing; Analytics; Fraud prevention, security and compliance.
 

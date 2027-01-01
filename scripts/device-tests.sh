@@ -2,6 +2,7 @@
 # Runs the :device tests against an installed build on the one connected device or emulator.
 # Usage: device-tests.sh <app.apk> <device-tests.apk> <out dir> [am instrument arguments...]
 set -euo pipefail
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
 app=$1; tests=$2; out=$3; shift 3
 package=com.jodmdia.numberfillin
 runner=$package.device/androidx.test.runner.AndroidJUnitRunner

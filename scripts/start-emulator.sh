@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Starts an emulator on a Linux machine with KVM, for example on GitHub's runners. Usage: start-emulator.sh [api] [device]
 set -euo pipefail
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
 api=${1:-36}; device=${2:-pixel_6}
 image="system-images;android-$api;google_apis;x86_64"
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
