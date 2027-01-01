@@ -60,6 +60,9 @@ class AppRobot {
         return null
     }
 
+    /** Where to tap, or null when the object is gone by now. */
+    private fun place(found: UiObject2?): Point? = found?.let { runCatching { it.visibleCenter }.getOrNull() }
+
     fun text(value: String): UiObject2 = checkNotNull(steady(By.text(value))) {
         "\"$value\" is not on the screen. Seen: " + device.findObjects(By.pkg(APP)).mapNotNull { it.text ?: it.contentDescription }.take(40)
     }
@@ -98,7 +101,7 @@ class AppRobot {
         device.waitForIdle()
         // A digit can also be "in conflict": the tests place any number that fits, not the right one.
         return device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d(?!, printed).*")))
-            .map { it.contentDescription }
+            .mapNotNull { runCatching { it.contentDescription }.getOrNull() }
             .associate { it.substringBefore(", digit") to it.substringAfter("digit ").first() }
     }
 
@@ -124,12 +127,12 @@ class AppRobot {
 
     /** Selects an open space, taps a number that fits it and returns at once. */
     fun tapFittingNumber() {
-        for (cell in device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, empty"))).map { it.visibleCenter }) {
+        for (cell in device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, empty"))).mapNotNull(::place)) {
             device.click(cell.x, cell.y)
             // The words for screen readers follow the picture with a short delay.
             Thread.sleep(600)
-            val fitting = device.findObject(By.desc(Pattern.compile("[0-9 ]+, fits the marked space"))) ?: continue
-            fitting.click()
+            val at = place(steady(By.desc(Pattern.compile("[0-9 ]+, fits the marked space")), 600)) ?: continue
+            device.click(at.x, at.y)
             return
         }
         error("No number fits anywhere")
