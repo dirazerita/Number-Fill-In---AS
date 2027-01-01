@@ -73,8 +73,10 @@ class AppRobot {
     fun digits(): Map<String, Char> {
         tag("grid")
         device.waitForIdle()
-        return device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d")))
-            .associate { it.contentDescription.substringBefore(", digit") to it.contentDescription.last() }
+        // A digit can also be "in conflict": the tests place any number that fits, not the right one.
+        return device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d(?!, printed).*")))
+            .map { it.contentDescription }
+            .associate { it.substringBefore(", digit") to it.substringAfter("digit ").first() }
     }
 
     /** The digits, once they are no longer [before]. */
