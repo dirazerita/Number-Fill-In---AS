@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
@@ -49,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -201,7 +203,8 @@ fun PlayScreen(
                     )
                 }
             }
-            if (!state.keypad && panel == null) banner(Modifier)
+            // Hidden, not removed: otherwise every look at the keypad or a hint would ask for a new ad.
+            banner(if (state.keypad || panel != null) Modifier.takeNoRoom() else Modifier)
         }
     }
 
@@ -275,6 +278,11 @@ fun PlayScreen(
             )
         }
     }
+}
+
+private fun Modifier.takeNoRoom() = layout { measurable, constraints ->
+    measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
+    layout(0, 0) { }
 }
 
 @Composable
