@@ -158,14 +158,16 @@ fun HintPanelView(state: PlayState, panel: HintPanel, actions: PlayActions, onWa
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.hint), style = MaterialTheme.typography.titleLarge)
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.hint), style = MaterialTheme.typography.titleLarge)
+            if (panel is HintPanel.Explain && panel.hint is Hint.Next) {
+                Text(stringResource(R.string.hints_left, state.hintsLeft), style = MaterialTheme.typography.bodyMedium, color = Page.colors.softInk)
+            }
+        }
         HorizontalDivider(color = Page.colors.rule)
         when (panel) {
             is HintPanel.Explain -> {
                 Text(explain(state, panel.hint), style = MaterialTheme.typography.bodyLarge)
-                if (panel.hint is Hint.Next) {
-                    Text(stringResource(R.string.hints_left, state.hintsLeft), color = Page.colors.softInk)
-                }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (panel.hint is Hint.Next) {
                         InkButton(stringResource(R.string.hint_place), actions::placeHint)

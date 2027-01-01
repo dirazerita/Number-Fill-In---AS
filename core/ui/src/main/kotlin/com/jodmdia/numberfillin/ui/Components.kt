@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -90,7 +91,10 @@ fun HeadingText(text: String, style: TextStyle, modifier: Modifier = Modifier, t
         val factor = (constraints.maxWidth.toFloat() / longest).coerceAtMost(1f)
         Text(
             text,
-            style = style.copy(fontSize = style.fontSize * factor, lineHeight = style.lineHeight * factor),
+            // Font scaling is not linear on newer Android versions, so the factor applies to pixels.
+            style = if (factor == 1f) style else with(density) {
+                style.copy(fontSize = (style.fontSize.toPx() * factor).toSp(), lineHeight = (style.lineHeight.toPx() * factor).toSp())
+            },
             textAlign = textAlign,
             modifier = Modifier.fillMaxWidth().semantics { heading() },
         )
@@ -132,6 +136,7 @@ fun PaperButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.5.dp, Page.colors.ink),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Page.colors.ink),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
     ) {
         if (icon != null) {
             Icon(icon, contentDescription = null, Modifier.size(22.dp))

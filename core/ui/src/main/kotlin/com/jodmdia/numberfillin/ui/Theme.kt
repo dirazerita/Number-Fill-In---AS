@@ -1,6 +1,7 @@
 package com.jodmdia.numberfillin.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -205,7 +206,7 @@ fun FillInTheme(
         outline = page.softInk,
         outlineVariant = page.rule,
     )
-    CompositionLocalProvider(LocalPageColors provides page) {
+    CompositionLocalProvider(LocalPageColors provides page, LocalContentColor provides page.ink) {
         MaterialTheme(colorScheme = scheme, typography = PageTypography, shapes = PageShapes, content = content)
     }
 }

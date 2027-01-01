@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -47,6 +48,9 @@ class LayoutTest(private val language: String, private val scale: Float) {
                 val results = ArrayList<TextLayoutResult>()
                 node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
                 val layout = results.firstOrNull() ?: continue
+                // Black is what text gets when a screen forgets the page's ink. It cannot be read on the dark page.
+                val color = layout.layoutInput.style.color
+                if (color == Color.Unspecified || color == Color.Black) problems += "${names[i]}: no ink colour: ${layout.layoutInput.text}"
                 cutOff(node, layout)?.let { problems += "${names[i]}: $it: ${layout.layoutInput.text}" }
             }
             val minimum = with(compose.density) { 48 * density } - 1f

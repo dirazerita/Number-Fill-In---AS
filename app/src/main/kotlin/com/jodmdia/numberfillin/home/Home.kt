@@ -173,7 +173,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     val last = state.started.firstOrNull()
-                    val card = Modifier.weight(1f).widthIn(min = 280.dp)
+                    val card = Modifier.weight(1f).widthIn(min = 280.dp).fillMaxRowHeight()
                     if (last != null) {
                         PictureCard(
                             title = stringResource(R.string.home_continue),
