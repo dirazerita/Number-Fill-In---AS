@@ -91,13 +91,20 @@ class Solver(private val pattern: Pattern, private val numbers: NumberList) {
     }
 
     /** One pass over all crossings. Returns the number of changed domains or -1 on a contradiction. */
-    fun crossingRound(domains: LongArray): Int {
+    fun crossingRound(domains: LongArray): Int = crossingRound(domains, Int.MAX_VALUE)
+
+    /** As above, but only compares crossings where both slots together have at most [width] numbers left. */
+    fun crossingRound(domains: LongArray, width: Int): Int {
         var changed = 0
         for (s in slots.indices) {
+            if (slots[s].direction != Direction.ACROSS) break
             val length = slots[s].length
             for (p in 0 until length) {
                 val other = crossSlot[s][p]
-                if (other < 0 || slots[s].direction != Direction.ACROSS) continue
+                if (other < 0) continue
+                if (width != Int.MAX_VALUE &&
+                    java.lang.Long.bitCount(domains[s]) + java.lang.Long.bitCount(domains[other]) > width
+                ) continue
                 val q = crossPosition[s][p]
                 val otherLength = slots[other].length
                 var keepHere = 0L

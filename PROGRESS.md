@@ -52,7 +52,8 @@ Every version above is a stable release. Google Maven and Maven Central metadata
 2. **GMA Next-Gen SDK.** Google calls it the preferred Android SDK since July 2026 and deprecates the 25.x SDK on 30 June 2027. https://developers.google.com/ads/blog/posts/2026/07/announcing-google-mobile-ads-next-gen
 3. **targetSdk 36, compileSdk 37.1.** 36 is the level the automated device and Robolectric tests run on. 37.1 is the lowest level that Compose 1.13.1 accepts.
 4. **Proof of builds.** The container used for writing the code cannot reach Google Maven or download the Android SDK. Pure JVM code is tested there. Everything that needs the Android SDK is built and tested by GitHub Actions in this repository (`.github/workflows`).
-5. **Starters.** A starter number is added when a puzzle has more than one solution, as the spec says, and also where an Easy or Medium puzzle needs an entry point. Never more than two.
+5. **Starters.** A starter number is added only when a puzzle has more than one solution, never more than two. About 1 in 80 shipped puzzles has one.
+5a. **Levels.** Easy: digits that already stand in the grid are always enough. Medium: the player compares at most 6 open numbers of crossing slots at once. Hard: at most 12. Expert: more than 12, or a look-ahead of one. The ranges do not overlap. In practice dense number grids almost never need a look-ahead: 1 of the 1,200 Expert puzzles does.
 6. **Deterministic random numbers.** The engine has its own SplitMix64 generator, so the daily puzzle is the same on every device and in every Kotlin version. A test pins the output.
 
 ## Architecture

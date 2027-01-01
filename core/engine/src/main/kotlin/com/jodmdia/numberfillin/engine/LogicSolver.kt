@@ -23,21 +23,24 @@ enum class Technique {
  */
 class Step(val technique: Technique, val slot: Int, val number: Int, val evidence: IntArray)
 
-/** How a puzzle solves. [rounds] counts passes over all crossings, [lookAheads] counts ruled-out trials. */
-class Grade(val solved: Boolean, val counts: IntArray, val rounds: Int, val lookAheads: Int) {
+/**
+ * How a puzzle solves. [comparisons] counts crossings that ruled numbers out, [widest] is how many numbers
+ * had to be compared at once in the hardest of them, [lookAheads] counts trials that led to a dead end.
+ */
+class Grade(val solved: Boolean, val counts: IntArray, val comparisons: Int, val widest: Int, val lookAheads: Int) {
     fun count(technique: Technique): Int = counts[technique.ordinal]
 
     val hardest: Technique
         get() = when {
             lookAheads > 0 -> Technique.LOOK_AHEAD
-            rounds > 0 -> Technique.ELIMINATION
+            widest > 0 -> Technique.ELIMINATION
             else -> Technique.entries.last { counts[it.ordinal] > 0 }
         }
 
     /** One number for reports. Techniques are weighted by how much work they are on paper. */
     val score: Int
         get() = count(Technique.ONLY_ONE_OF_LENGTH) + 2 * count(Technique.ONLY_ONE_PLACE) +
-            2 * count(Technique.DIGIT_MATCH) + 20 * rounds + 100 * lookAheads
+            2 * count(Technique.DIGIT_MATCH) + 3 * comparisons + 5 * widest + 100 * lookAheads
 }
 
 /** Solves a puzzle the way a person does. Used for grading and for hints. */
@@ -51,7 +54,8 @@ class LogicSolver(private val puzzle: Puzzle) {
         val domains: LongArray = solver.domainsFor(known)
         val placed = BooleanArray(slots.size)
         val open = LongArray(Pattern.MAX_LENGTH + 1) { numbers.all(it) }
-        var rounds = 0
+        var comparisons = 0
+        var widest = 0
         var lookAheads = 0
 
         init {
@@ -166,16 +170,23 @@ class LogicSolver(private val puzzle: Puzzle) {
 
         private fun deep(): Step? {
             var technique = Technique.ELIMINATION
+            var rung = 0
             while (true) {
                 decided()?.let { (slot, bit) -> return step(technique, slot, bit) }
-                val changed = solver.crossingRound(domains)
+                // Like a person, first compare crossings with few numbers left, then widen the view.
+                val changed = solver.crossingRound(domains, WIDTHS[rung])
                 if (changed < 0) return null
                 if (changed > 0) {
-                    rounds++
-                    continue
+                    comparisons += changed
+                    widest = maxOf(widest, WIDTHS[rung])
+                    rung = 0
+                } else if (rung < WIDTHS.lastIndex) {
+                    rung++
+                } else {
+                    if (!lookAhead()) return null
+                    technique = Technique.LOOK_AHEAD
+                    rung = 0
                 }
-                if (!lookAhead()) return null
-                technique = Technique.LOOK_AHEAD
             }
         }
 
@@ -208,10 +219,15 @@ class LogicSolver(private val puzzle: Puzzle) {
         val state = State(Solver.printedDigits(puzzle))
         val counts = IntArray(Technique.entries.size)
         while (state.placed.any { !it }) {
-            val step = state.next() ?: return Grade(false, counts, state.rounds, state.lookAheads)
+            val step = state.next() ?: return Grade(false, counts, state.comparisons, state.widest, state.lookAheads)
             counts[step.technique.ordinal]++
             state.place(step)
         }
-        return Grade(true, counts, state.rounds, state.lookAheads)
+        return Grade(true, counts, state.comparisons, state.widest, state.lookAheads)
+    }
+
+    private companion object {
+        /** How many numbers a person compares at once. The last rung covers every possible crossing. */
+        val WIDTHS = intArrayOf(4, 6, 8, 12, 16, 24, 32, 48, 128)
     }
 }
