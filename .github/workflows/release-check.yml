@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -73,6 +73,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: device-tests, path: device/build/outputs/apk/benchmark/device-benchmark.apk, retention-days: 3 }
       - name: start the emulator
+        id: emulator
+        timeout-minutes: 15
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -81,10 +83,10 @@ jobs:
         run: |
           scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out3 -e class com.jodmdia.numberfillin.device.EndToEndTest
       - name: what the ads and consent SDKs logged
-        if: always()
+        if: always() && steps.emulator.outcome == 'success'
         run: $ANDROID_HOME/platform-tools/adb logcat -d -v brief | grep -iE "Ads|UserMessagingPlatform" | tail -40 || true
       - name: record the baseline profile
-        if: always()
+        if: always() && steps.emulator.outcome == 'success'
         run: |
           scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out4 -e class com.jodmdia.numberfillin.device.BaselineProfileGenerator
           find /tmp/out4 -name "*.txt" | xargs wc -l
@@ -100,6 +102,8 @@ jobs:
       - uses: actions/download-artifact@v5
         with: { path: /tmp/apk, merge-multiple: true }
       - name: start the emulator
+        id: emulator
+        timeout-minutes: 15
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -109,5 +113,5 @@ jobs:
           $ANDROID_HOME/platform-tools/adb shell cmd connectivity airplane-mode enable
           scripts/device-tests.sh /tmp/apk/app-release.apk /tmp/apk/device-benchmark.apk /tmp/out1 -e class com.jodmdia.numberfillin.device.EndToEndTest,com.jodmdia.numberfillin.device.EngineSpeedTest
       - name: start-up time
-        if: always()
+        if: always() && steps.emulator.outcome == 'success'
         run: scripts/device-tests.sh /tmp/apk/app-release.apk /tmp/apk/device-benchmark.apk /tmp/out2 -e class com.jodmdia.numberfillin.device.StartupTest

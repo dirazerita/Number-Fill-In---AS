@@ -5,11 +5,25 @@ export PATH="$ANDROID_HOME/platform-tools:$PATH"
 api=${1:-36}; device=${2:-pixel_6}
 image="system-images;android-$api;google_apis;x86_64"
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+say() { echo "$(date -u +%T) $*"; }
+
 # No licence is accepted here: without a terminal the install stops when one is missing.
-"$tools/sdkmanager" --install "emulator" "platform-tools" "$image" < /dev/null > /tmp/sdkmanager.txt || { tail -30 /tmp/sdkmanager.txt; exit 1; }
+"$tools/sdkmanager" --install "emulator" "platform-tools" "$image" < /dev/null > /tmp/sdkmanager.txt 2>&1 || { tail -30 /tmp/sdkmanager.txt; exit 1; }
+say "installed"
+"$ANDROID_HOME/emulator/emulator" -version | head -1
+"$ANDROID_HOME/emulator/emulator" -accel-check || true
 echo no | "$tools/avdmanager" create avd --force -n test -k "$image" -d "$device" > /dev/null
-nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > /tmp/emulator.txt 2>&1 &
-timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -40 /tmp/emulator.txt; exit 1; }
+say "device made"
+nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 4096 -cores 4 > /tmp/emulator.txt 2>&1 &
+pid=$!
+for _ in $(seq 1 100); do
+  state=$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+  [ "$state" = 1 ] && break
+  kill -0 $pid 2>/dev/null || { say "the emulator stopped"; tail -60 /tmp/emulator.txt; exit 1; }
+  sleep 4
+done
+[ "${state:-}" = 1 ] || { say "not started in time"; adb devices; tail -60 /tmp/emulator.txt; exit 1; }
+say "started"
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
