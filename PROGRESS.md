@@ -104,4 +104,25 @@ Filled in per phase below.
 
 ## Needs owner check
 
-Filled in as work goes on.
+Only you can do or decide these. Nothing else is waiting.
+
+**To confirm**
+
+1. **Android Studio.** Open the project folder in Android Studio Rabbit 3, wait for sync, press Run. Nobody has done this yet: the builds here ran on the command line. Please tell me if sync shows an error or a warning.
+2. **A real mid-range phone.** Measure the cold start and open a new 13 × 13 puzzle. The numbers above come from a computer and an emulator.
+3. **TalkBack on a real device.** Labels, roles and reading order are in the code and partly tested, but no person has listened to them.
+4. **Translations.** German, French, Dutch, Spanish, Italian, Brazilian Portuguese and Japanese should be read by native speakers, in the app and in `release/store-listing-*.md`.
+5. **The name "Kriss Kross".** It is in the store title. Check that you may use it in every launch country.
+
+**To supply before a release**
+
+6. Six AdMob IDs (app, banner, interstitial, rewarded, native, app open), and a published consent message in AdMob > Privacy & messaging.
+7. An upload keystore with its alias and passwords.
+8. The publisher name and contact address for `release/PRIVACY_POLICY.md`, and the public address where you put it.
+9. `google-services.json` from Firebase, if you want statistics and crash reports.
+10. `app-ads.txt` on your developer website.
+
+**To know**
+
+11. This repository is public. It holds no keys, but anyone can read the source. Change it under Settings on GitHub if you do not want that.
+12. The work is on the branch `claude/number-fill-in-jycab8`. The repository has no `main` branch yet.
