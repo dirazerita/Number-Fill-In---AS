@@ -2,7 +2,7 @@ name: ci
 on:
   push:
     branches: ["main", "claude/**"]
-    paths-ignore: ["**.md", "release/**", "app/src/test/screenshots/**"]
+    paths-ignore: ["**.md", "release/**"]
 permissions:
   contents: read
 concurrency:
@@ -40,4 +40,5 @@ jobs:
       - name: local.properties with sdk.dir only
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: test
-        run: ./gradlew test --continue
+        # New pictures are being recorded when the message says so. Otherwise every screen has to match its picture.
+        run: ./gradlew test --continue ${{ !contains(github.event.head_commit.message, '[record]') && '-Pscreenshots=verify' || '' }}
