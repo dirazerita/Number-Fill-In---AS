@@ -21,5 +21,7 @@ jobs:
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: help
         run: env -u ANDROID_HOME -u ANDROID_SDK_ROOT ./gradlew help
+      - name: engine tests
+        run: ./gradlew :core:engine:test :tools:generatePuzzles --count 5 --seed 1
       - name: assembleDebug
         run: env -u ANDROID_HOME -u ANDROID_SDK_ROOT ./gradlew assembleDebug --warning-mode all
