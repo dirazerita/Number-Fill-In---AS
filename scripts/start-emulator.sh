@@ -5,6 +5,9 @@ export PATH="$ANDROID_HOME/platform-tools:$PATH"
 api=${1:-36}; device=${2:-pixel_6}
 image="system-images;android-$api;google_apis;x86_64"
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+# avdmanager and the emulator do not look in the same place by themselves.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 say() { echo "$(date -u +%T) $*"; }
 
 # No licence is accepted here: without a terminal the install stops when one is missing.
