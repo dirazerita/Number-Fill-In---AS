@@ -165,39 +165,39 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item { Masthead(state.today, Modifier.width720()) }
-        if (state.loaded) {
-            item {
-                FlowRow(
-                    Modifier.width720().padding(top = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    val last = state.started.firstOrNull()
-                    val card = Modifier.weight(1f).widthIn(min = 280.dp).fillMaxRowHeight()
-                    if (last != null) {
-                        PictureCard(
-                            title = stringResource(R.string.home_continue),
-                            line = puzzleLabel(last.id) + "\n" + packLabel(last.id.size, last.id.level),
-                            detail = stringResource(R.string.home_percent, last.percent),
-                            picture = state.continuePicture,
-                            onClick = { actions.play(last.id) },
-                            modifier = card,
-                        )
-                    }
-                    val daily = PuzzleId.Daily(state.today)
+        // Everything below the date appears at once, so that no row moves under a finger.
+        if (!state.loaded) return@LazyColumn
+        item {
+            FlowRow(
+                Modifier.width720().padding(top = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                val last = state.started.firstOrNull()
+                val card = Modifier.weight(1f).widthIn(min = 280.dp).fillMaxRowHeight()
+                if (last != null) {
                     PictureCard(
-                        title = stringResource(R.string.daily_puzzle),
-                        line = packLabel(daily.size, daily.level),
-                        detail = if (state.dailySolved) {
-                            stringResource(R.string.home_daily_done)
-                        } else {
-                            state.dailyPicture?.let { stringResource(R.string.home_numbers, it.puzzle.numbers.count) }.orEmpty()
-                        },
-                        picture = state.dailyPicture,
-                        onClick = { actions.play(daily) },
+                        title = stringResource(R.string.home_continue),
+                        line = puzzleLabel(last.id) + "\n" + packLabel(last.id.size, last.id.level),
+                        detail = stringResource(R.string.home_percent, last.percent),
+                        picture = state.continuePicture,
+                        onClick = { actions.play(last.id) },
                         modifier = card,
                     )
                 }
+                val daily = PuzzleId.Daily(state.today)
+                PictureCard(
+                    title = stringResource(R.string.daily_puzzle),
+                    line = packLabel(daily.size, daily.level),
+                    detail = if (state.dailySolved) {
+                        stringResource(R.string.home_daily_done)
+                    } else {
+                        state.dailyPicture?.let { stringResource(R.string.home_numbers, it.puzzle.numbers.count) }.orEmpty()
+                    },
+                    picture = state.dailyPicture,
+                    onClick = { actions.play(daily) },
+                    modifier = card,
+                )
             }
         }
         item { SectionHeading(stringResource(R.string.home_library), Modifier.width720()) }

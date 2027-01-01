@@ -31,8 +31,9 @@ Build debug selalu memakai ID iklan contoh dari Google. Tidak ada kunci atau fil
 gradlew assembleDebug
 gradlew test lint assembleDebug
 gradlew :tools:generatePuzzles --count 240 --seed 2027
-gradlew :app:testDebugUnitTest -Pscreenshots=verify
 ```
+
+Perbandingan gambar layar (`-Pscreenshots=verify`) dijalankan otomatis di GitHub Actions. Di Windows hasil gambarnya bisa berbeda sedikit, jadi tidak perlu dijalankan sendiri.
 
 ## ID iklan, keystore, dan kebijakan privasi
 

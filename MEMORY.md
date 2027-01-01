@@ -31,7 +31,7 @@ gradlew assembleRelease bundleRelease        (needs the owner's values, see OPEN
 
 - `ci.yml`: fresh clone with only `sdk.dir`, `clean assembleDebug`, configuration cache, lint, all unit, Compose and screenshot tests.
 - `release-check.yml`: refuses a release without values, builds one with a throwaway key and made-up ad IDs, looks inside it, and runs the `:device` tests on an emulator.
-- `pictures.yml`: a commit message with `[record]` records the reference pictures again and commits them. Look at them before you trust them.
+- `pictures.yml`: a commit message with `[record]` records the reference pictures again and commits them. Look at them before you trust them. They are drawn on Linux, so `-Pscreenshots=verify` can report small differences on Windows. A plain `gradlew test` does not compare pictures.
 
 ## Conventions
 

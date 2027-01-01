@@ -1,8 +1,11 @@
 package com.jodmdia.numberfillin.device
 
 import android.graphics.Point
+import android.graphics.Rect
+import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiDevice
@@ -43,15 +46,29 @@ class AppRobot {
         shell("am force-stop $APP")
     }
 
-    fun text(value: String): UiObject2 = checkNotNull(device.wait(Until.findObject(By.text(value)), TIMEOUT)) {
+    /** The object, once it has stopped moving. Null when it is not there in time. */
+    private fun steady(selector: BySelector, timeout: Long = TIMEOUT): UiObject2? {
+        val end = SystemClock.uptimeMillis() + timeout
+        var last: Rect? = null
+        do {
+            val now = device.findObject(selector)
+            val bounds = now?.let { runCatching { it.visibleBounds }.getOrNull() }
+            if (bounds != null && bounds == last) return now
+            last = bounds
+            Thread.sleep(300)
+        } while (SystemClock.uptimeMillis() < end || last != null && SystemClock.uptimeMillis() < end + TIMEOUT)
+        return null
+    }
+
+    fun text(value: String): UiObject2 = checkNotNull(steady(By.text(value))) {
         "\"$value\" is not on the screen. Seen: " + device.findObjects(By.pkg(APP)).mapNotNull { it.text ?: it.contentDescription }.take(40)
     }
 
     fun sees(value: String): Boolean = device.wait(Until.hasObject(By.text(value)), TIMEOUT)
 
-    fun tap(label: String) = checkNotNull(device.wait(Until.findObject(By.desc(label)), TIMEOUT)) { "No control \"$label\"" }.click()
+    fun tap(label: String) = checkNotNull(steady(By.desc(label))) { "No control \"$label\"" }.click()
 
-    fun tag(name: String): UiObject2 = checkNotNull(device.wait(Until.findObject(By.res(name)), TIMEOUT)) { "No \"$name\" on the screen" }
+    fun tag(name: String): UiObject2 = checkNotNull(steady(By.res(name))) { "No \"$name\" on the screen" }
 
     /** Leaves the practice puzzle that a new player sees first. */
     fun skipTutorial() {
@@ -69,7 +86,7 @@ class AppRobot {
 
     fun scrollTo(label: String): UiObject2 {
         repeat(6) {
-            device.wait(Until.findObject(By.text(label)), 1_500)?.let { return it }
+            steady(By.text(label), 1_500)?.let { return it }
             device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.6f)
         }
         return text(label)
