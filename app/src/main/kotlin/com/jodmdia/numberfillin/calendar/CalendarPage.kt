@@ -108,7 +108,7 @@ class CalendarViewModel @Inject constructor(private val handle: SavedStateHandle
 @Composable
 fun CalendarRouteScreen(onBack: () -> Unit, onPlay: (PuzzleId) -> Unit, viewModel: CalendarViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CalendarScreen(state, onBack, viewModel::turn) { onPlay(PuzzleId.Daily(it)) }
+    CalendarScreen(state, onBack, viewModel::turn, { onPlay(PuzzleId.Daily(it)) })
 }
 
 private enum class DayState(val label: Int) {
@@ -123,7 +123,7 @@ private enum class DayState(val label: Int) {
 @Composable
 fun CalendarScreen(state: CalendarState, onBack: () -> Unit, onTurn: (Long) -> Unit, onDay: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
     val locale = currentLocale()
-    PageColumn(stringResource(R.string.calendar), onBack, modifier) {
+    PageColumn(stringResource(R.string.calendar), onBack, modifier, side = 12.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconAction(PageIcons.Backward, stringResource(R.string.previous_month), { onTurn(-1) }, enabled = state.canGoBack)
             Text(

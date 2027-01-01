@@ -25,4 +25,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.compose.tooling.preview)
     debugImplementation(libs.compose.tooling)
+
+    testImplementation(libs.junit)
 }

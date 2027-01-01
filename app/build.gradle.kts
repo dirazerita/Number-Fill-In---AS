@@ -172,4 +172,29 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.play.review)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.test.junit4)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.room.runtime)
+    debugImplementation(libs.compose.test.manifest)
+}
+
+// -Pscreenshots=record writes the reference pictures, -Pscreenshots=verify compares with them.
+// Without it the screenshot tests still lay out every screen and check it for clipped text.
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "3g"
+    val mode = providers.gradleProperty("screenshots").orNull
+    if (mode != null) {
+        inputs.property("screenshots", mode)
+        systemProperty("roborazzi.test.$mode", "true")
+        outputs.upToDateWhen { false }
+    }
+    inputs.dir(layout.projectDirectory.dir("src/main/res")).withPropertyName("resources").withPathSensitivity(PathSensitivity.RELATIVE)
+    testLogging { events("failed"); showStandardStreams = true }
 }

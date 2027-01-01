@@ -1,0 +1,84 @@
+package com.jodmdia.numberfillin
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import com.jodmdia.numberfillin.ui.FillInTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Opens every screen in every language at the largest font size on a small phone. */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "w360dp-h740dp-port-xhdpi", application = android.app.Application::class)
+class LayoutTest(private val language: String) {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private fun nodes(matcher: SemanticsMatcher): List<SemanticsNode> =
+        compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
+
+    @Test
+    fun `no text is cut off and every control is big enough`() {
+        RuntimeEnvironment.setQualifiers("+$language")
+        val names = Screens.all.keys.toList()
+        var index by mutableIntStateOf(0)
+        var scale by mutableStateOf(1f)
+        RuntimeEnvironment.setFontScale(2f)
+        compose.setContent { key(index, scale) { FillInTheme(dark = false) { Screens.all.getValue(names[index])() } } }
+        val problems = ArrayList<String>()
+        for (i in names.indices) {
+            index = i
+            compose.waitForIdle()
+            for (node in nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult))) {
+                val results = ArrayList<TextLayoutResult>()
+                node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+                val layout = results.firstOrNull() ?: continue
+                if (layout.hasVisualOverflow) problems += "${names[i]}: cut off: ${layout.layoutInput.text}"
+            }
+            val minimum = with(compose.density) { 48 * density } - 1f
+            for (node in nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))) {
+                val touch = node.touchBoundsInRoot
+                val visible = node.boundsInRoot
+                // Rows that are half scrolled out of view report only their visible part.
+                if (visible.width < node.size.width - 1 || visible.height < node.size.height - 1) continue
+                if (touch.width < minimum || touch.height < minimum) {
+                    val label = node.config.getOrNull(SemanticsProperties.ContentDescription) ?: node.config.getOrNull(SemanticsProperties.Text)
+                    problems += "${names[i]}: small target ${touch.width / compose.density.density} x ${touch.height / compose.density.density} dp: $label"
+                }
+            }
+            for (node in nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))) {
+                val spoken = spokenText(node)
+                if (spoken.isBlank()) problems += "${names[i]}: a control has no label"
+            }
+        }
+        assertEquals("$language:\n" + problems.joinToString("\n"), 0, problems.size)
+    }
+
+    private fun spokenText(node: SemanticsNode): String {
+        val own = node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString() +
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }
+        return own + node.children.joinToString("") { spokenText(it) }
+    }
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun languages(): List<Array<Any>> = listOf("en-rUS", "en-rGB", "de", "fr", "nl", "es", "it", "pt-rBR", "ja").map { arrayOf(it) }
+    }
+}

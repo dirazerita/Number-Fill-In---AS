@@ -47,14 +47,17 @@ import com.jodmdia.numberfillin.ui.Page
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+private const val BANNER_HEIGHT = 60
+
 /** Keeps the height of the banner from the first frame, so the page never jumps when the ad arrives. */
 @Composable
 internal fun BannerArea(unitId: String, ready: Boolean, modifier: Modifier, onImpression: () -> Unit) {
     val context = LocalContext.current
     BoxWithConstraints(modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.BottomCenter) {
         val width = maxWidth.value.toInt()
-        val size = remember(width) { AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, width) }
-        Box(Modifier.fillMaxWidth().height(size.height.dp), contentAlignment = Alignment.Center) {
+        // The "large" anchored size would take too much room from the number list on a phone.
+        val size = remember(width) { AdSize.getInlineAdaptiveBannerAdSize(width, BANNER_HEIGHT) }
+        Box(Modifier.fillMaxWidth().height(BANNER_HEIGHT.dp), contentAlignment = Alignment.Center) {
             if (ready) {
                 val view = remember(size) { AdView(context) }
                 AndroidView(factory = { view })
