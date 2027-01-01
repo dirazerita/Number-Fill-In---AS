@@ -98,22 +98,32 @@ class AppRobot {
     /** The digits in the grid by place, read from the words for screen readers. Printed digits do not count. */
     fun digits(): Map<String, Char> {
         tag("grid")
-        device.waitForIdle()
-        // A digit can also be "in conflict": the tests place any number that fits, not the right one.
-        return device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d(?!, printed).*")))
-            .mapNotNull { runCatching { it.contentDescription }.getOrNull() }
-            .associate { it.substringBefore(", digit") to it.substringAfter("digit ").first() }
+        var last = readDigits()
+        // While the screen changes, a reading can miss cells. Two equal ones in a row count.
+        repeat(20) {
+            Thread.sleep(300)
+            val now = readDigits()
+            if (now == last) return now
+            last = now
+        }
+        return last
     }
 
-    /** The digits, once they are no longer [before]. */
-    fun digitsAfter(before: Map<String, Char>): Map<String, Char> {
-        repeat(20) {
-            val now = digits()
-            if (now != before) return now
-            Thread.sleep(250)
+    /** Waits until the digits are as [expected] says, and returns the last reading either way. */
+    fun digitsWhen(expected: (Map<String, Char>) -> Boolean): Map<String, Char> {
+        var now = digits()
+        repeat(15) {
+            if (expected(now)) return now
+            now = digits()
         }
-        return before
+        return now
     }
+
+    // A digit can also be "in conflict": the tests place any number that fits, not the right one.
+    private fun readDigits(): Map<String, Char> =
+        device.findObjects(By.desc(Pattern.compile("Row \\d+, column \\d+, digit \\d(?!, printed).*")))
+            .mapNotNull { runCatching { it.contentDescription }.getOrNull() }
+            .associate { it.substringBefore(", digit") to it.substringAfter("digit ").first() }
 
     /**
      * Places [count] numbers and waits for each one to stand in the grid. Any number that fits will do:
@@ -122,7 +132,8 @@ class AppRobot {
     fun placeNumbers(count: Int) = repeat(count) {
         val before = digits()
         tapFittingNumber()
-        check(digitsAfter(before).size > before.size) { "The number did not arrive. Grid: $before" }
+        val after = digitsWhen { it.size > before.size }
+        check(after.size > before.size) { "The number did not arrive. Before: $before, after: $after" }
     }
 
     /** Selects an open space, taps a number that fits it and returns at once. */

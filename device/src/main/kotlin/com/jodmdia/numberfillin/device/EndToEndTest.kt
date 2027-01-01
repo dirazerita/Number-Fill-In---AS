@@ -36,7 +36,7 @@ class EndToEndTest {
         app.kill()
         app.launch()
         app.text("Continue").click()
-        val after = app.digits()
+        val after = app.digitsWhen { it.size > three.size }
         assertEquals("earlier moves", three, after.filterKeys { it in three })
         assertTrue("the last move, $three, $after", after.size > three.size)
     }
@@ -48,9 +48,9 @@ class EndToEndTest {
         val before = app.digits()
         assertTrue(before.isNotEmpty())
         app.device.setOrientationLandscape()
-        assertEquals(before, app.digits())
+        assertEquals(before, app.digitsWhen { it == before })
         app.device.setOrientationNatural()
-        assertEquals(before, app.digits())
+        assertEquals(before, app.digitsWhen { it == before })
     }
 
     @Test
@@ -62,9 +62,9 @@ class EndToEndTest {
         val two = app.digits()
         assertTrue(two.size > one.size)
         app.tap("Undo")
-        assertEquals(one, app.digitsAfter(two))
+        assertEquals(one, app.digitsWhen { it == one })
         app.tap("Redo")
-        assertEquals(two, app.digitsAfter(one))
+        assertEquals(two, app.digitsWhen { it == two })
     }
 
     @Test
@@ -74,7 +74,7 @@ class EndToEndTest {
         assertTrue(app.sees("Hints left: 2"))
         assertTrue(app.digits().isEmpty())
         app.text("Place the number").click()
-        assertTrue(app.digitsAfter(emptyMap()).isNotEmpty())
+        assertTrue(app.digitsWhen { it.isNotEmpty() }.isNotEmpty())
     }
 
     @Test
