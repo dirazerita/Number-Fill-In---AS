@@ -3,7 +3,6 @@ package com.jodmdia.numberfillin
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -22,11 +21,11 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Opens every screen in every language at the largest font size on a small phone. */
+/** Opens every screen in every language on a small phone, at the normal and at the largest font size. */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h740dp-port-xhdpi", application = android.app.Application::class)
-class LayoutTest(private val language: String) {
+class LayoutTest(private val language: String, private val scale: Float) {
     @get:Rule
     val compose = createComposeRule()
 
@@ -38,9 +37,8 @@ class LayoutTest(private val language: String) {
         RuntimeEnvironment.setQualifiers("+$language")
         val names = Screens.all.keys.toList()
         var index by mutableIntStateOf(0)
-        var scale by mutableStateOf(1f)
-        RuntimeEnvironment.setFontScale(2f)
-        compose.setContent { key(index, scale) { FillInTheme(dark = false) { Screens.all.getValue(names[index])() } } }
+        RuntimeEnvironment.setFontScale(scale)
+        compose.setContent { key(index) { FillInTheme(dark = false) { Screens.all.getValue(names[index])() } } }
         val problems = ArrayList<String>()
         for (i in names.indices) {
             index = i
@@ -67,7 +65,7 @@ class LayoutTest(private val language: String) {
                 if (spoken.isBlank()) problems += "${names[i]}: a control has no label"
             }
         }
-        assertEquals("$language:\n" + problems.joinToString("\n"), 0, problems.size)
+        assertEquals("$language at $scale:\n" + problems.joinToString("\n"), 0, problems.size)
     }
 
     /**
@@ -96,7 +94,8 @@ class LayoutTest(private val language: String) {
 
     companion object {
         @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun languages(): List<Array<Any>> = listOf("en-rUS", "en-rGB", "de", "fr", "nl", "es", "it", "pt-rBR", "ja").map { arrayOf(it) }
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font scale {1}")
+        fun languages(): List<Array<Any>> = listOf("en-rUS", "en-rGB", "de", "fr", "nl", "es", "it", "pt-rBR", "ja")
+            .flatMap { listOf(arrayOf<Any>(it, 1f), arrayOf<Any>(it, 2f)) }
     }
 }

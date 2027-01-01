@@ -30,10 +30,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -55,6 +54,8 @@ import com.jodmdia.numberfillin.engine.PuzzleId
 import com.jodmdia.numberfillin.play.PlaySamples
 import com.jodmdia.numberfillin.ui.ContentsRow
 import com.jodmdia.numberfillin.ui.FillInTheme
+import com.jodmdia.numberfillin.ui.HeadingText
+import com.jodmdia.numberfillin.ui.LARGE_TEXT
 import com.jodmdia.numberfillin.ui.Page
 import com.jodmdia.numberfillin.ui.PageIcons
 import com.jodmdia.numberfillin.ui.PaperCard
@@ -215,9 +216,9 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                 ContentsRow(
                     title = puzzleLabel(puzzle.id),
                     modifier = Modifier.width720(),
-                    detail = packLabel(puzzle.id.size, puzzle.id.level),
+                    detail = packLabel(puzzle.id.size, puzzle.id.level) + "\n" + stringResource(R.string.home_percent, puzzle.percent),
                     onClick = { actions.play(puzzle.id) },
-                ) { Text(stringResource(R.string.home_percent, puzzle.percent), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.widthIn(max = 140.dp)) }
+                )
             }
         }
         item {
@@ -241,12 +242,7 @@ private fun Masthead(today: LocalDate, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalDivider(color = Page.colors.ink, thickness = 2.5.dp)
         HorizontalDivider(Modifier.padding(top = 3.dp), color = Page.colors.ink)
-        Text(
-            stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineLarge,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(vertical = 10.dp).semantics { heading() },
-        )
+        HeadingText(stringResource(R.string.app_name), MaterialTheme.typography.headlineLarge, Modifier.padding(vertical = 10.dp), TextAlign.Center)
         HorizontalDivider(color = Page.colors.rule)
         Text(
             formatDate(today, java.time.format.FormatStyle.FULL),
@@ -262,12 +258,17 @@ private fun Masthead(today: LocalDate, modifier: Modifier) {
 @Composable
 private fun PictureCard(title: String, line: String, detail: String, picture: Board?, onClick: () -> Unit, modifier: Modifier) {
     PaperCard(onClick, modifier) {
-        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (picture != null) PatternThumbnail(picture, Modifier.size(84.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(title, style = MaterialTheme.typography.titleLarge, color = Page.colors.accent)
-                Text(line, style = MaterialTheme.typography.bodyLarge)
-                if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodyMedium, color = Page.colors.softInk)
+        val words: @Composable () -> Unit = {
+            Text(title, style = MaterialTheme.typography.titleLarge, color = Page.colors.accent)
+            Text(line, style = MaterialTheme.typography.bodyLarge)
+            if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodyMedium, color = Page.colors.softInk)
+        }
+        if (LocalDensity.current.fontScale >= LARGE_TEXT) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { words() }
+        } else {
+            Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (picture != null) PatternThumbnail(picture, Modifier.size(84.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) { words() }
             }
         }
     }

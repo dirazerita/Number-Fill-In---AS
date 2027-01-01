@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -32,17 +33,24 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 /** Title line of a page: a heading between the back arrow and the page's own actions, closed by a thin rule. */
+/** From this font scale on, things that stand side by side move below each other. */
+const val LARGE_TEXT = 1.5f
+
 @Composable
 fun PageHeader(
     title: String,
@@ -64,15 +72,28 @@ fun PageHeader(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconAction(PageIcons.Back, backLabel, onBack)
-            Text(
-                title,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).semantics { heading() },
-            )
+            HeadingText(title, MaterialTheme.typography.titleLarge, Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 6.dp))
             actions()
         }
         HorizontalDivider(color = Page.colors.ink, thickness = 1.5.dp)
         HorizontalDivider(Modifier.padding(top = 2.dp), color = Page.colors.rule)
+    }
+}
+
+/** A heading that gets smaller, rather than split a word, when its longest word is wider than the space. */
+@Composable
+fun HeadingText(text: String, style: TextStyle, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier) {
+        val longest = remember(text, style, density) { text.split(' ').maxOf { measurer.measure(it, style, softWrap = false).size.width } + 2 }
+        val factor = (constraints.maxWidth.toFloat() / longest).coerceAtMost(1f)
+        Text(
+            text,
+            style = style.copy(fontSize = style.fontSize * factor, lineHeight = style.lineHeight * factor),
+            textAlign = textAlign,
+            modifier = Modifier.fillMaxWidth().semantics { heading() },
+        )
     }
 }
 
@@ -141,9 +162,12 @@ fun ContentsRow(
     modifier: Modifier = Modifier,
     detail: String? = null,
     icon: ImageVector? = null,
+    /** A short figure at the end of the row. With very large text it stands below the title. */
+    value: String? = null,
     onClick: (() -> Unit)? = null,
     trailing: @Composable () -> Unit = {},
 ) {
+    val below = LocalDensity.current.fontScale >= LARGE_TEXT
     Column(modifier.fillMaxWidth()) {
         Row(
             Modifier
@@ -160,7 +184,9 @@ fun ContentsRow(
                 if (detail != null) {
                     Text(detail, style = MaterialTheme.typography.bodyMedium, color = Page.colors.softInk)
                 }
+                if (value != null && below) Text(value, style = MaterialTheme.typography.titleLarge)
             }
+            if (value != null && !below) Text(value, style = MaterialTheme.typography.titleLarge)
             trailing()
         }
         HorizontalDivider(color = Page.colors.rule)

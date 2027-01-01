@@ -175,8 +175,8 @@ fun CalendarScreen(state: CalendarState, onBack: () -> Unit, onTurn: (Long) -> U
             }
         }
         Column(Modifier.padding(top = 18.dp)) {
-            ContentsRow(stringResource(R.string.streak_current)) { Text(state.statistics.currentStreak.toString(), style = MaterialTheme.typography.titleLarge) }
-            ContentsRow(stringResource(R.string.streak_best)) { Text(state.statistics.bestStreak.toString(), style = MaterialTheme.typography.titleLarge) }
+            ContentsRow(stringResource(R.string.streak_current), value = state.statistics.currentStreak.toString())
+            ContentsRow(stringResource(R.string.streak_best), value = state.statistics.bestStreak.toString())
             Text(
                 stringResource(R.string.streak_note),
                 style = MaterialTheme.typography.bodyMedium,
@@ -216,6 +216,7 @@ private fun Day(state: CalendarState, date: LocalDate, size: androidx.compose.ui
         Text(
             date.dayOfMonth.toString(),
             fontSize = size,
+            lineHeight = size * 1.3f,
             maxLines = 1,
             fontWeight = if (date == state.today) FontWeight.Bold else FontWeight.Normal,
             color = when (kind) {

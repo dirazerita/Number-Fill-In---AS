@@ -59,14 +59,15 @@ fun StatisticsScreen(statistics: Statistics?, onBack: () -> Unit, modifier: Modi
             ContentsRow(
                 title = sizeLabel(pack.size) + "  " + stringResource(Level.valueOf(pack.level).label),
                 detail = stringResource(R.string.home_solved_count, pack.solved),
-            ) { Text(formatTime(pack.bestMillis), style = MaterialTheme.typography.titleLarge) }
+                value = formatTime(pack.bestMillis),
+            )
         }
     }
 }
 
 @Composable
 private fun Value(label: Int, value: String) {
-    ContentsRow(stringResource(label)) { Text(value, style = MaterialTheme.typography.titleLarge) }
+    ContentsRow(stringResource(label), value = value)
 }
 
 object StatisticsSamples {

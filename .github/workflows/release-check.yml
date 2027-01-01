@@ -66,7 +66,7 @@ jobs:
       - name: release build, end to end, airplane mode
         run: |
           adb shell cmd connectivity airplane-mode enable
-          scripts/device-tests.sh app/build/outputs/apk/release/app-release.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out1 -e class com.jodmdia.numberfillin.device.EndToEndTest
+          scripts/device-tests.sh app/build/outputs/apk/release/app-release.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out1 -e class com.jodmdia.numberfillin.device.EndToEndTest,com.jodmdia.numberfillin.device.EngineSpeedTest
       - name: release build, start-up time
         if: always()
         run: scripts/device-tests.sh app/build/outputs/apk/release/app-release.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out2 -e class com.jodmdia.numberfillin.device.StartupTest
@@ -74,7 +74,7 @@ jobs:
         if: always()
         run: |
           adb shell cmd connectivity airplane-mode disable; sleep 10
-          scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out3 -e class com.jodmdia.numberfillin.device.EndToEndTest
+          scripts/device-tests.sh app/build/outputs/apk/benchmark/app-benchmark.apk device/build/outputs/apk/benchmark/device-benchmark.apk /tmp/out3 -e class com.jodmdia.numberfillin.device.EndToEndTest,com.jodmdia.numberfillin.device.EngineSpeedTest
           adb logcat -d -v brief | grep -iE "Ads|UserMessagingPlatform" | tail -40 || true
       - name: record the baseline profile
         if: always()

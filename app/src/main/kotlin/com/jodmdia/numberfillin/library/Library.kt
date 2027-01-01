@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -43,10 +42,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -73,15 +75,15 @@ import com.jodmdia.numberfillin.ui.Page
 import com.jodmdia.numberfillin.ui.PageHeader
 import com.jodmdia.numberfillin.ui.PageIcons
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlin.math.ceil
+import kotlin.math.max
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import kotlin.math.ceil
-import kotlin.math.max
 
 data class LibraryState(
     val size: Int,
@@ -256,31 +258,45 @@ private fun StartAtNextOpen(state: LibraryState, lines: List<Line>, listState: L
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/** Four in a row, or two or one when the longest word needs the room. */
 @Composable
 private fun LevelTabs(selected: Level, onLevel: (Level) -> Unit, modifier: Modifier) {
-    FlowRow(modifier.fillMaxWidth().padding(vertical = 8.dp).selectableGroup()) {
-        for (level in Level.entries) {
-            val on = level == selected
-            Box(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .then(if (on) Modifier.background(Page.colors.ink) else Modifier.border(1.dp, Page.colors.softInk))
-                    .selectable(on, role = Role.Tab) { onLevel(level) }
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    stringResource(level.label),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold,
-                    color = if (on) Page.colors.paper else Page.colors.ink,
-                    maxLines = 1,
-                    softWrap = false,
-                )
+    val labels = Level.entries.map { stringResource(it.label) }
+    val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        val widest = remember(labels, density) { labels.maxOf { measurer.measure(it, style, softWrap = false).size.width } }
+        val needed = with(density) { widest.toDp() } + 18.dp
+        val columns = listOf(4, 2).firstOrNull { needed * it <= maxWidth } ?: 1
+        Column(Modifier.selectableGroup()) {
+            for (row in Level.entries.chunked(columns)) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (level in row) LevelTab(labels[level.ordinal], level == selected, style, Modifier.weight(1f)) { onLevel(level) }
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun LevelTab(label: String, on: Boolean, style: TextStyle, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier
+            .heightIn(min = 48.dp)
+            .then(if (on) Modifier.background(Page.colors.ink) else Modifier.border(1.dp, Page.colors.softInk))
+            .selectable(on, role = Role.Tab, onClick = onClick)
+            .padding(8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            style = style,
+            fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold,
+            color = if (on) Page.colors.paper else Page.colors.ink,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 
