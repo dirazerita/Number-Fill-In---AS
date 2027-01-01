@@ -25,5 +25,9 @@ tasks.test {
     val pack = rootProject.layout.projectDirectory.file("core/data/src/main/assets/puzzles.bin")
     inputs.files(pack).withPropertyName("puzzlePack").withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("puzzle.pack", "../data/src/main/assets/puzzles.bin")
-    testLogging { events("failed"); showStandardStreams = true }
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStandardStreams = true
+    }
 }

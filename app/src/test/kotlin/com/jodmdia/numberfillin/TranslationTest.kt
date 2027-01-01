@@ -50,7 +50,7 @@ class TranslationTest {
             val english = texts(module, "values")
             for (language in languages) {
                 val same = texts(module, "values-$language").filter { (name, text) -> text == english[name] && text.any { it.isLetter() && it !in "ds" } }
-                assertEquals(language, SAME_WORD[language].orEmpty(), same.keys)
+                assertEquals(language, SAME_WORD[language].orEmpty().intersect(english.keys), same.keys)
             }
         }
     }

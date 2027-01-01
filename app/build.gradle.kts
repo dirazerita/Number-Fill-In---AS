@@ -100,6 +100,7 @@ android {
     testOptions.unitTests.isIncludeAndroidResources = true
 
     lint {
+        textReport = true
         warningsAsErrors = false
         abortOnError = true
         checkDependencies = true
@@ -196,5 +197,9 @@ tasks.withType<Test>().configureEach {
         outputs.upToDateWhen { false }
     }
     inputs.dir(layout.projectDirectory.dir("src/main/res")).withPropertyName("resources").withPathSensitivity(PathSensitivity.RELATIVE)
-    testLogging { events("failed"); showStandardStreams = true }
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStandardStreams = true
+    }
 }

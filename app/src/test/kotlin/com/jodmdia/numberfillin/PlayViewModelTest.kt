@@ -27,7 +27,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -56,10 +58,11 @@ class PlayViewModelTest {
     private lateinit var database: PuzzleDatabase
     private lateinit var scope: CoroutineScope
     private val files = ArrayList<File>()
+    private val main = UnconfinedTestDispatcher()
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        Dispatchers.setMain(main)
         context.deleteDatabase(NAME)
         open()
     }
@@ -110,7 +113,15 @@ class PlayViewModelTest {
         val first = model.ready()
         for (slot in first.puzzle.pattern.slots) model.fill(slot.index)
         assertTrue(model.state.value!!.solved)
-        val event = withTimeout(10_000) { model.events.filterIsInstance<PlayEvent.Solved>().first() }
+        val solved = async { model.events.filterIsInstance<PlayEvent.Solved>().first() }
+        val event = withTimeout(10_000) {
+            // The screen shows the finished grid for a moment. That pause runs on the test clock.
+            while (!solved.isCompleted) {
+                main.scheduler.advanceTimeBy(1_000)
+                delay(10)
+            }
+            solved.await()
+        }
         assertEquals("9-E-1", event.result.puzzle)
     }
 
@@ -122,7 +133,7 @@ class PlayViewModelTest {
         model.undo()
         val before = model.state.value!!
         // Wait for the last write only, then throw the process away.
-        withTimeout(10_000) { while (database.puzzles().progress("9-E-1")?.cursor != before.session.cursor) kotlinx.coroutines.delay(10) }
+        withTimeout(10_000) { while (database.puzzles().progress("9-E-1")?.cursor != before.session.cursor) delay(10) }
         scope.cancel()
         database.close()
         open()
