@@ -33,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -55,15 +56,16 @@ import com.jodmdia.numberfillin.engine.PuzzleId
 import com.jodmdia.numberfillin.review.ReviewPrompter
 import com.jodmdia.numberfillin.ui.FillInTheme
 import com.jodmdia.numberfillin.ui.InkButton
+import com.jodmdia.numberfillin.ui.LARGE_TEXT
 import com.jodmdia.numberfillin.ui.Page
 import com.jodmdia.numberfillin.ui.PageIcons
 import com.jodmdia.numberfillin.ui.PaperButton
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class ResultViewModel @Inject constructor(
@@ -173,8 +175,10 @@ fun ResultScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                PaperButton(stringResource(R.string.print_puzzle), onPrint, Modifier.weight(1f), PageIcons.Print)
-                PaperButton(stringResource(R.string.to_home), onHome, Modifier.weight(1f))
+                // One below the other when the text is very large: half a row would split the words.
+                val share = if (LocalDensity.current.fontScale >= LARGE_TEXT) Modifier.fillMaxWidth() else Modifier.weight(1f)
+                PaperButton(stringResource(R.string.print_puzzle), onPrint, share, PageIcons.Print)
+                PaperButton(stringResource(R.string.to_home), onHome, share)
             }
         }
     }
