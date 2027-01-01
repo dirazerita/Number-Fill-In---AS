@@ -23,7 +23,7 @@ Work started 1 January 2027. Work branch: `claude/number-fill-in-jycab8`.
 | Android Studio (target) | Rabbit 3, 2026.2.3, supports AGP 7.1 to 9.5 | https://developer.android.com/studio/releases |
 | Android Gradle Plugin | 9.5.3 | https://developer.android.com/build/releases/agp-9-5-0-release-notes |
 | Gradle | 9.6.0 (minimum and default for AGP 9.5) | same page |
-| compileSdk / targetSdk / minSdk | 37 / 36 / 26 (AGP 9.5 supports up to API 37) | same page |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 (AGP 9.5 supports up to API 37; Compose 1.13.1 requires at least 37.1) | same page |
 | Kotlin, Compose compiler plugin, serialization plugin | 2.4.21 | https://developer.android.com/build/kotlin-support , https://kotlinlang.org/docs/releases.html |
 | KSP | 2.3.16 | https://github.com/google/ksp/releases/tag/2.3.16 |
 | Dagger Hilt | 2.61 | https://github.com/google/dagger/releases |
@@ -50,7 +50,7 @@ Every version above is a stable release. Google Maven and Maven Central metadata
 
 1. **Kotlin 2.4.21, not 2.5.0.** Google's AGP/R8/Kotlin table ends at Kotlin 2.4, and KSP 2.3.16 and Hilt 2.61 are built on Kotlin 2.3. 2.4.21 is the newest line that the official table confirms.
 2. **GMA Next-Gen SDK.** Google calls it the preferred Android SDK since July 2026 and deprecates the 25.x SDK on 30 June 2027. https://developers.google.com/ads/blog/posts/2026/07/announcing-google-mobile-ads-next-gen
-3. **targetSdk 36, compileSdk 37.** 36 is the level the automated device and Robolectric tests run on. 37 is needed to compile current Compose.
+3. **targetSdk 36, compileSdk 37.1.** 36 is the level the automated device and Robolectric tests run on. 37.1 is the lowest level that Compose 1.13.1 accepts.
 4. **Proof of builds.** The container used for writing the code cannot reach Google Maven or download the Android SDK. Pure JVM code is tested there. Everything that needs the Android SDK is built and tested by GitHub Actions in this repository (`.github/workflows`).
 5. **Starters.** A starter number is added when a puzzle has more than one solution, as the spec says, and also where an Easy or Medium puzzle needs an entry point. Never more than two.
 6. **Deterministic random numbers.** The engine has its own SplitMix64 generator, so the daily puzzle is the same on every device and in every Kotlin version. A test pins the output.
