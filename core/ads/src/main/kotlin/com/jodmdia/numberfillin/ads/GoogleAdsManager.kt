@@ -13,6 +13,7 @@ import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
@@ -120,6 +121,12 @@ class GoogleAdsManager(
         scope.launch {
             withContext(Dispatchers.IO) {
                 MobileAds.initialize(context, InitializationConfig.Builder(ids.app).build())
+                // The app is rated for everyone, so its ads have to be as well.
+                MobileAds.setRequestConfiguration(
+                    RequestConfiguration.Builder()
+                        .setMaxAdContentRating(RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_G)
+                        .build(),
+                )
             }
             withContext(Dispatchers.Main) {
                 initialized = true

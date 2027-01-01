@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Números cruzados</string>
+    <string name="back">Atrás</string>
+    <string name="close">Cerrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="level_easy">Fácil</string>
+    <string name="level_medium">Medio</string>
+    <string name="level_hard">Difícil</string>
+    <string name="level_expert">Experto</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">Crucigrama %1$d</string>
+    <string name="puzzle_title">%1$s, %2$s</string>
+    <string name="daily_puzzle">Crucigrama del día</string>
+    <string name="home_continue">Continuar</string>
+    <string name="home_percent">%1$d %% completado</string>
+    <string name="home_also_started">También empezados</string>
+    <string name="home_library">Colección</string>
+    <string name="home_solved_count">%1$d resueltos</string>
+    <string name="home_daily_done">Resuelto hoy</string>
+    <string name="home_numbers">%1$d números</string>
+    <string name="calendar">Calendario</string>
+    <string name="statistics">Estadísticas</string>
+    <string name="settings">Ajustes</string>
+    <string name="how_to_play">Cómo se juega</string>
+    <string name="state_new">Sin empezar</string>
+    <string name="state_started">Empezado, %1$d %% completado</string>
+    <string name="state_solved">Resuelto, mejor tiempo %1$s</string>
+    <string name="library_all_removed">Has quitado todos los crucigramas de esta página.</string>
+    <string name="bring_back_removed">Recuperar los crucigramas quitados</string>
+    <string name="reset_puzzle">Empezar de nuevo</string>
+    <string name="reset_question">¿Empezar este crucigrama de nuevo?</string>
+    <string name="reset_explained">La cuadrícula se vaciará. Tu mejor tiempo se conserva.</string>
+    <string name="remove_puzzle">Quitar</string>
+    <string name="remove_question">¿Quitar este crucigrama de la lista?</string>
+    <string name="remove_explained">Se borrará lo que has escrito. Puedes recuperar el crucigrama desde el menú de esta página.</string>
+    <string name="print_puzzle">Imprimir</string>
+    <string name="print_four">Imprimir una página con cuatro</string>
+    <string name="print_solution">Solución</string>
+    <string name="print_solutions">Soluciones</string>
+    <string name="print_unavailable">Este dispositivo no permite imprimir.</string>
+    <string name="undo">Deshacer</string>
+    <string name="redo">Rehacer</string>
+    <string name="pencil">Lápiz</string>
+    <string name="pencil_on">Lápiz, activado</string>
+    <string name="pencil_off">Lápiz, desactivado</string>
+    <string name="hint">Pista</string>
+    <string name="erase">Borrar</string>
+    <string name="keypad">Teclado</string>
+    <string name="number_list">Lista de números</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_grid">Comprobar mi cuadrícula</string>
+    <string name="ink_pencil">Pasar el lápiz a tinta</string>
+    <string name="clear_pencil">Borrar todo el lápiz</string>
+    <string name="group_digits">%1$d cifras</string>
+    <string name="group_left">quedan %1$d</string>
+    <string name="check_good">Hasta ahora todo está bien.</string>
+    <string name="check_bad">Cifras incorrectas: %1$d. Están tachadas en la cuadrícula.</string>
+    <string name="check_empty">Todavía no hay nada que comprobar.</string>
+    <string name="number_does_not_fit">%1$s no encaja con las cifras que ya hay.</string>
+    <string name="number_wrong_length">%1$s necesita un hueco de %2$d casillas.</string>
+    <string name="already_solved">Este crucigrama está resuelto.</string>
+    <string name="hints_left">Pistas restantes: %1$d</string>
+    <string name="hint_mistake">Hay un error en la cuadrícula. Corrige primero las cifras tachadas. No se ha gastado ninguna pista.</string>
+    <string name="hint_only_one_of_length">Mira el hueco marcado. Solo queda un número de %1$d cifras.</string>
+    <string name="hint_one_digit">Mira el hueco marcado. Solo un número libre tiene un %1$d en la %2$s posición.</string>
+    <string name="hint_pattern">Mira el hueco marcado. Solo un número libre encaja con el patrón %1$s.</string>
+    <string name="hint_only_place">Hay un número de %1$d cifras que solo cabe en un hueco: el marcado. Compara la lista con las cifras de la cuadrícula.</string>
+    <string name="hint_elimination">Mira el hueco marcado y los que lo cruzan. Solo un número libre tiene cifras posibles en todos los cruces.</string>
+    <string name="hint_look_ahead">Prueba uno a uno los números libres en el hueco marcado. Todos menos uno llevan pronto a un cruce imposible.</string>
+    <string name="hint_place">Colocar el número</string>
+    <string name="hint_try_myself">Lo hago yo</string>
+    <string name="hint_none_left">Has usado todas las pistas de este crucigrama. Mira un anuncio y consigue 3 pistas más para este crucigrama.</string>
+    <string name="watch_ad">Ver anuncio</string>
+    <string name="no_ad_now">Ahora no hay ningún anuncio disponible. Puedes seguir jugando y probar más tarde.</string>
+    <string name="ad_closed_early">El anuncio se cerró antes de terminar, así que no se añadieron pistas.</string>
+    <string name="hints_added">3 pistas añadidas.</string>
+    <string name="result_title">Resuelto</string>
+    <string name="result_text">Cada número está en su sitio.</string>
+    <string name="result_time">Tiempo</string>
+    <string name="result_best">Mejor tiempo</string>
+    <string name="result_new_best">Es tu mejor tiempo en este crucigrama.</string>
+    <string name="result_hints">Pistas usadas</string>
+    <string name="next_puzzle">Siguiente crucigrama</string>
+    <string name="to_home">Volver al inicio</string>
+    <string name="previous_month">Mes anterior</string>
+    <string name="next_month">Mes siguiente</string>
+    <string name="day_on_time">Resuelto en su día</string>
+    <string name="day_late">Resuelto más tarde</string>
+    <string name="day_started">Empezado</string>
+    <string name="day_open">Sin resolver</string>
+    <string name="day_future">Aún no disponible</string>
+    <string name="streak_current">Racha actual, en días</string>
+    <string name="streak_best">Racha más larga, en días</string>
+    <string name="streak_note">Un día sin jugar a la semana no rompe tu racha.</string>
+    <string name="stats_solved">Crucigramas resueltos</string>
+    <string name="stats_total_time">Tiempo total de juego</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
+    <string name="stats_best_times">Mejores tiempos</string>
+    <string name="stats_none">Resuelve tu primer crucigrama y aquí verás tus tiempos.</string>
+    <string name="settings_reading">Lectura y manejo</string>
+    <string name="settings_playing">Juego</string>
+    <string name="settings_about">Acerca de la aplicación</string>
+    <string name="large_print">Letra grande</string>
+    <string name="large_print_detail">Cifras más grandes y gruesas en la cuadrícula y la lista</string>
+    <string name="left_handed">Para zurdos</string>
+    <string name="left_handed_detail">Coloca la lista y las herramientas a la izquierda</string>
+    <string name="high_contrast">Alto contraste</string>
+    <string name="theme">Apariencia</string>
+    <string name="theme_system">Como el dispositivo</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="mark_conflicts">Marcar conflictos</string>
+    <string name="mark_conflicts_detail">Señala los huecos cuyo número no está en la lista o se repite</string>
+    <string name="show_timer">Mostrar el tiempo</string>
+    <string name="keep_screen_on">Mantener la pantalla encendida al jugar</string>
+    <string name="sound">Sonido</string>
+    <string name="vibration">Vibración</string>
+    <string name="privacy_options">Opciones de privacidad</string>
+    <string name="privacy_options_detail">Cambia tu decisión sobre anuncios y datos</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="licences">Licencias</string>
+    <string name="version">Versión %1$s</string>
+    <string name="how_rule">Cada número de la lista va en un único hueco de la cuadrícula, en horizontal o en vertical. Siempre hay una sola solución.</string>
+    <string name="how_tap_space">Toca el hueco marcado en la cuadrícula.</string>
+    <string name="how_tap_number">Ahora toca el número que encaja. Los posibles están marcados en la lista.</string>
+    <string name="how_other_way">También puedes tocar primero un número, o mantenerlo pulsado y arrastrarlo a la cuadrícula.</string>
+    <string name="how_done">Muy bien. Eso es todo.</string>
+    <string name="how_start">Empezar a jugar</string>
+    <string name="how_again">Practicar otra vez</string>
+    <string name="cell_empty">Fila %1$d, columna %2$d, vacía</string>
+    <string name="cell_digit">Fila %1$d, columna %2$d, cifra %3$d</string>
+    <string name="cell_printed">%1$s, impresa</string>
+    <string name="cell_pencil">%1$s, a lápiz</string>
+    <string name="cell_conflict">%1$s, conflicto</string>
+    <string name="number_used">%1$s, usado</string>
+    <string name="number_pencilled">%1$s, a lápiz</string>
+    <string name="number_possible">%1$s, encaja en el hueco marcado</string>
+    <string name="puzzle_picture">Imagen de la cuadrícula</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>primera</item>
+        <item>segunda</item>
+        <item>tercera</item>
+        <item>cuarta</item>
+        <item>quinta</item>
+        <item>sexta</item>
+        <item>séptima</item>
+        <item>octava</item>
+        <item>novena</item>
+    </string-array>
+</resources>

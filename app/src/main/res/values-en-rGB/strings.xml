@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Number Fill-In</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="more_options">More options</string>
+    <string name="level_easy">Easy</string>
+    <string name="level_medium">Medium</string>
+    <string name="level_hard">Hard</string>
+    <string name="level_expert">Expert</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">Puzzle %1$d</string>
+    <string name="puzzle_title">%1$s, %2$s</string>
+    <string name="daily_puzzle">Daily puzzle</string>
+    <string name="home_continue">Continue</string>
+    <string name="home_percent">%1$d%% filled in</string>
+    <string name="home_also_started">Also started</string>
+    <string name="home_library">Puzzle library</string>
+    <string name="home_solved_count">%1$d solved</string>
+    <string name="home_daily_done">Solved today</string>
+    <string name="home_numbers">%1$d numbers</string>
+    <string name="calendar">Calendar</string>
+    <string name="statistics">Statistics</string>
+    <string name="settings">Settings</string>
+    <string name="how_to_play">How to play</string>
+    <string name="state_new">Not started</string>
+    <string name="state_started">Started, %1$d%% filled in</string>
+    <string name="state_solved">Solved, best time %1$s</string>
+    <string name="library_all_removed">You removed every puzzle on this page.</string>
+    <string name="bring_back_removed">Bring back removed puzzles</string>
+    <string name="reset_puzzle">Start over</string>
+    <string name="reset_question">Start this puzzle over?</string>
+    <string name="reset_explained">The grid will be emptied. Your best time stays.</string>
+    <string name="remove_puzzle">Remove</string>
+    <string name="remove_question">Remove this puzzle from the list?</string>
+    <string name="remove_explained">What you filled in is deleted. You can bring the puzzle back from the menu of this page.</string>
+    <string name="print_puzzle">Print</string>
+    <string name="print_four">Print a page of four</string>
+    <string name="print_solution">Solution</string>
+    <string name="print_solutions">Solutions</string>
+    <string name="print_unavailable">Printing is not available on this device.</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="pencil">Pencil</string>
+    <string name="pencil_on">Pencil, on</string>
+    <string name="pencil_off">Pencil, off</string>
+    <string name="hint">Hint</string>
+    <string name="erase">Erase</string>
+    <string name="keypad">Keypad</string>
+    <string name="number_list">Number list</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_grid">Check my grid</string>
+    <string name="ink_pencil">Turn pencil into ink</string>
+    <string name="clear_pencil">Erase all pencil</string>
+    <string name="group_digits">%1$d digits</string>
+    <string name="group_left">%1$d left</string>
+    <string name="check_good">Everything so far is right.</string>
+    <string name="check_bad">Wrong digits: %1$d. They are crossed through in the grid.</string>
+    <string name="check_empty">There is nothing to check yet.</string>
+    <string name="number_does_not_fit">%1$s does not fit the digits that are already there.</string>
+    <string name="number_wrong_length">%1$s needs a space of %2$d squares.</string>
+    <string name="already_solved">This puzzle is solved.</string>
+    <string name="hints_left">Hints left: %1$d</string>
+    <string name="hint_mistake">Something in the grid is wrong. Correct the crossed-out digits first. This did not use a hint.</string>
+    <string name="hint_only_one_of_length">Look at the marked space. Only one number with %1$d digits is left.</string>
+    <string name="hint_one_digit">Look at the marked space. Only one open number has a %1$d in the %2$s position.</string>
+    <string name="hint_pattern">Look at the marked space. Only one open number fits the pattern %1$s.</string>
+    <string name="hint_only_place">There is a number with %1$d digits that fits in only one space: the marked one. Compare the list with the digits in the grid.</string>
+    <string name="hint_elimination">Look at the marked space and the spaces that cross it. Only one open number has digits that also work in every crossing.</string>
+    <string name="hint_look_ahead">Try the open numbers in the marked space one by one. All but one soon lead to a crossing where nothing fits.</string>
+    <string name="hint_place">Place the number</string>
+    <string name="hint_try_myself">I’ll do it myself</string>
+    <string name="hint_none_left">You have used all hints for this puzzle. Watch an ad to get 3 more hints for this puzzle.</string>
+    <string name="watch_ad">Watch ad</string>
+    <string name="no_ad_now">No ad is available right now. You can keep playing and try again later.</string>
+    <string name="ad_closed_early">The ad was closed before the end, so no hints were added.</string>
+    <string name="hints_added">3 hints added.</string>
+    <string name="result_title">Solved</string>
+    <string name="result_text">Every number is in its place.</string>
+    <string name="result_time">Time</string>
+    <string name="result_best">Best time</string>
+    <string name="result_new_best">This is your best time for this puzzle.</string>
+    <string name="result_hints">Hints used</string>
+    <string name="next_puzzle">Next puzzle</string>
+    <string name="to_home">Back to start</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="day_on_time">Solved on the day</string>
+    <string name="day_late">Solved later</string>
+    <string name="day_started">Started</string>
+    <string name="day_open">Not solved yet</string>
+    <string name="day_future">Not available yet</string>
+    <string name="streak_current">Current streak, in days</string>
+    <string name="streak_best">Longest streak, in days</string>
+    <string name="streak_note">One missed day a week does not break your streak.</string>
+    <string name="stats_solved">Puzzles solved</string>
+    <string name="stats_total_time">Total playing time</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
+    <string name="stats_best_times">Best times</string>
+    <string name="stats_none">Solve your first puzzle and your times will appear here.</string>
+    <string name="settings_reading">Reading and handling</string>
+    <string name="settings_playing">Playing</string>
+    <string name="settings_about">About this app</string>
+    <string name="large_print">Large print</string>
+    <string name="large_print_detail">Bigger, bolder digits in the grid and the list</string>
+    <string name="left_handed">Left-handed</string>
+    <string name="left_handed_detail">Puts the list and the tools on the left</string>
+    <string name="high_contrast">High contrast</string>
+    <string name="theme">Appearance</string>
+    <string name="theme_system">Like the device</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="mark_conflicts">Mark conflicts</string>
+    <string name="mark_conflicts_detail">Shows full spaces whose number is not in the list or is used twice</string>
+    <string name="show_timer">Show the time</string>
+    <string name="keep_screen_on">Keep the screen on while playing</string>
+    <string name="sound">Sound</string>
+    <string name="vibration">Vibration</string>
+    <string name="privacy_options">Privacy options</string>
+    <string name="privacy_options_detail">Change your choice about ads and data</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="licences">Licences</string>
+    <string name="version">Version %1$s</string>
+    <string name="how_rule">Every number in the list fits into exactly one place in the grid, across or down. There is always exactly one solution.</string>
+    <string name="how_tap_space">Tap the marked space in the grid.</string>
+    <string name="how_tap_number">Now tap the number that fits. Possible numbers are marked in the list.</string>
+    <string name="how_other_way">You can also tap a number first, or hold it and drag it into the grid.</string>
+    <string name="how_done">Well done. That is all there is to it.</string>
+    <string name="how_start">Start playing</string>
+    <string name="how_again">Practise again</string>
+    <string name="cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="cell_digit">Row %1$d, column %2$d, digit %3$d</string>
+    <string name="cell_printed">%1$s, printed</string>
+    <string name="cell_pencil">%1$s, pencil</string>
+    <string name="cell_conflict">%1$s, conflict</string>
+    <string name="number_used">%1$s, used</string>
+    <string name="number_pencilled">%1$s, in pencil</string>
+    <string name="number_possible">%1$s, fits the marked space</string>
+    <string name="puzzle_picture">Picture of the grid</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>first</item>
+        <item>second</item>
+        <item>third</item>
+        <item>fourth</item>
+        <item>fifth</item>
+        <item>sixth</item>
+        <item>seventh</item>
+        <item>eighth</item>
+        <item>ninth</item>
+    </string-array>
+</resources>

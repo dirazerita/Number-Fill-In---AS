@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zahlen-Kriss-Kross</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="level_easy">Leicht</string>
+    <string name="level_medium">Mittel</string>
+    <string name="level_hard">Schwer</string>
+    <string name="level_expert">Experte</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">Rätsel %1$d</string>
+    <string name="puzzle_title">%1$s, %2$s</string>
+    <string name="daily_puzzle">Rätsel des Tages</string>
+    <string name="home_continue">Weiterspielen</string>
+    <string name="home_percent">%1$d%% ausgefüllt</string>
+    <string name="home_also_started">Ebenfalls angefangen</string>
+    <string name="home_library">Rätselsammlung</string>
+    <string name="home_solved_count">%1$d gelöst</string>
+    <string name="home_daily_done">Heute gelöst</string>
+    <string name="home_numbers">%1$d Zahlen</string>
+    <string name="calendar">Kalender</string>
+    <string name="statistics">Statistik</string>
+    <string name="settings">Einstellungen</string>
+    <string name="how_to_play">Spielanleitung</string>
+    <string name="state_new">Noch nicht begonnen</string>
+    <string name="state_started">Angefangen, %1$d%% ausgefüllt</string>
+    <string name="state_solved">Gelöst, Bestzeit %1$s</string>
+    <string name="library_all_removed">Du hast alle Rätsel auf dieser Seite entfernt.</string>
+    <string name="bring_back_removed">Entfernte Rätsel zurückholen</string>
+    <string name="reset_puzzle">Neu anfangen</string>
+    <string name="reset_question">Dieses Rätsel neu anfangen?</string>
+    <string name="reset_explained">Das Gitter wird geleert. Deine Bestzeit bleibt erhalten.</string>
+    <string name="remove_puzzle">Entfernen</string>
+    <string name="remove_question">Dieses Rätsel aus der Liste entfernen?</string>
+    <string name="remove_explained">Deine Eingaben werden gelöscht. Über das Menü dieser Seite kannst du das Rätsel zurückholen.</string>
+    <string name="print_puzzle">Drucken</string>
+    <string name="print_four">Seite mit vier Rätseln drucken</string>
+    <string name="print_solution">Lösung</string>
+    <string name="print_solutions">Lösungen</string>
+    <string name="print_unavailable">Auf diesem Gerät kann nicht gedruckt werden.</string>
+    <string name="undo">Rückgängig</string>
+    <string name="redo">Wiederholen</string>
+    <string name="pencil">Bleistift</string>
+    <string name="pencil_on">Bleistift, ein</string>
+    <string name="pencil_off">Bleistift, aus</string>
+    <string name="hint">Tipp</string>
+    <string name="erase">Löschen</string>
+    <string name="keypad">Ziffern</string>
+    <string name="number_list">Zahlenliste</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_grid">Gitter prüfen</string>
+    <string name="ink_pencil">Bleistift in Tinte umwandeln</string>
+    <string name="clear_pencil">Bleistift ausradieren</string>
+    <string name="group_digits">%1$d Ziffern</string>
+    <string name="group_left">%1$d übrig</string>
+    <string name="check_good">Bisher ist alles richtig.</string>
+    <string name="check_bad">Falsche Ziffern: %1$d. Sie sind im Gitter durchgestrichen.</string>
+    <string name="check_empty">Es gibt noch nichts zu prüfen.</string>
+    <string name="number_does_not_fit">%1$s passt nicht zu den Ziffern, die dort schon stehen.</string>
+    <string name="number_wrong_length">%1$s braucht einen Platz mit %2$d Feldern.</string>
+    <string name="already_solved">Dieses Rätsel ist gelöst.</string>
+    <string name="hints_left">Tipps übrig: %1$d</string>
+    <string name="hint_mistake">Im Gitter stimmt etwas nicht. Berichtige zuerst die durchgestrichenen Ziffern. Das hat keinen Tipp gekostet.</string>
+    <string name="hint_only_one_of_length">Sieh dir den markierten Platz an. Es ist nur noch eine Zahl mit %1$d Ziffern übrig.</string>
+    <string name="hint_one_digit">Sieh dir den markierten Platz an. Nur eine freie Zahl hat an %2$s Stelle eine %1$d.</string>
+    <string name="hint_pattern">Sieh dir den markierten Platz an. Nur eine freie Zahl passt zum Muster %1$s.</string>
+    <string name="hint_only_place">Eine Zahl mit %1$d Ziffern passt nur an einen einzigen Platz: den markierten. Vergleiche die Liste mit den Ziffern im Gitter.</string>
+    <string name="hint_elimination">Sieh dir den markierten Platz und die kreuzenden Plätze an. Nur eine freie Zahl hat Ziffern, die an jeder Kreuzung möglich sind.</string>
+    <string name="hint_look_ahead">Probiere die freien Zahlen am markierten Platz nacheinander. Alle bis auf eine führen bald zu einer Kreuzung, an der nichts mehr passt.</string>
+    <string name="hint_place">Zahl eintragen</string>
+    <string name="hint_try_myself">Ich mache es selbst</string>
+    <string name="hint_none_left">Du hast alle Tipps für dieses Rätsel verbraucht. Sieh dir eine Werbung an und erhalte 3 weitere Tipps für dieses Rätsel.</string>
+    <string name="watch_ad">Werbung ansehen</string>
+    <string name="no_ad_now">Zurzeit ist keine Werbung verfügbar. Du kannst weiterspielen und es später noch einmal versuchen.</string>
+    <string name="ad_closed_early">Die Werbung wurde vorzeitig geschlossen. Es sind keine Tipps dazugekommen.</string>
+    <string name="hints_added">3 Tipps dazubekommen.</string>
+    <string name="result_title">Gelöst</string>
+    <string name="result_text">Jede Zahl steht an ihrem Platz.</string>
+    <string name="result_time">Zeit</string>
+    <string name="result_best">Bestzeit</string>
+    <string name="result_new_best">Das ist deine Bestzeit für dieses Rätsel.</string>
+    <string name="result_hints">Benutzte Tipps</string>
+    <string name="next_puzzle">Nächstes Rätsel</string>
+    <string name="to_home">Zur Startseite</string>
+    <string name="previous_month">Voriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="day_on_time">Am selben Tag gelöst</string>
+    <string name="day_late">Später gelöst</string>
+    <string name="day_started">Angefangen</string>
+    <string name="day_open">Noch nicht gelöst</string>
+    <string name="day_future">Noch nicht verfügbar</string>
+    <string name="streak_current">Aktuelle Serie in Tagen</string>
+    <string name="streak_best">Längste Serie in Tagen</string>
+    <string name="streak_note">Ein ausgelassener Tag pro Woche unterbricht deine Serie nicht.</string>
+    <string name="stats_solved">Gelöste Rätsel</string>
+    <string name="stats_total_time">Gesamte Spielzeit</string>
+    <string name="stats_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="stats_best_times">Bestzeiten</string>
+    <string name="stats_none">Löse dein erstes Rätsel, dann erscheinen hier deine Zeiten.</string>
+    <string name="settings_reading">Lesen und Bedienen</string>
+    <string name="settings_playing">Spielen</string>
+    <string name="settings_about">Über diese App</string>
+    <string name="large_print">Großdruck</string>
+    <string name="large_print_detail">Größere, kräftigere Ziffern im Gitter und in der Liste</string>
+    <string name="left_handed">Linkshändig</string>
+    <string name="left_handed_detail">Legt Liste und Werkzeuge nach links</string>
+    <string name="high_contrast">Hoher Kontrast</string>
+    <string name="theme">Darstellung</string>
+    <string name="theme_system">Wie das Gerät</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="mark_conflicts">Widersprüche markieren</string>
+    <string name="mark_conflicts_detail">Zeigt volle Plätze, deren Zahl nicht in der Liste steht oder doppelt vorkommt</string>
+    <string name="show_timer">Zeit anzeigen</string>
+    <string name="keep_screen_on">Bildschirm beim Spielen anlassen</string>
+    <string name="sound">Ton</string>
+    <string name="vibration">Vibration</string>
+    <string name="privacy_options">Datenschutzoptionen</string>
+    <string name="privacy_options_detail">Deine Auswahl zu Werbung und Daten ändern</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="licences">Lizenzen</string>
+    <string name="version">Version %1$s</string>
+    <string name="how_rule">Jede Zahl der Liste passt an genau einen Platz im Gitter, waagerecht oder senkrecht. Es gibt immer genau eine Lösung.</string>
+    <string name="how_tap_space">Tippe auf den markierten Platz im Gitter.</string>
+    <string name="how_tap_number">Tippe jetzt auf die passende Zahl. Mögliche Zahlen sind in der Liste markiert.</string>
+    <string name="how_other_way">Du kannst auch zuerst auf eine Zahl tippen oder sie gedrückt halten und ins Gitter ziehen.</string>
+    <string name="how_done">Gut gemacht. Mehr ist es nicht.</string>
+    <string name="how_start">Jetzt spielen</string>
+    <string name="how_again">Noch einmal üben</string>
+    <string name="cell_empty">Zeile %1$d, Spalte %2$d, leer</string>
+    <string name="cell_digit">Zeile %1$d, Spalte %2$d, Ziffer %3$d</string>
+    <string name="cell_printed">%1$s, vorgedruckt</string>
+    <string name="cell_pencil">%1$s, Bleistift</string>
+    <string name="cell_conflict">%1$s, Widerspruch</string>
+    <string name="number_used">%1$s, benutzt</string>
+    <string name="number_pencilled">%1$s, mit Bleistift</string>
+    <string name="number_possible">%1$s, passt zum markierten Platz</string>
+    <string name="puzzle_picture">Bild des Gitters</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>erster</item>
+        <item>zweiter</item>
+        <item>dritter</item>
+        <item>vierter</item>
+        <item>fünfter</item>
+        <item>sechster</item>
+        <item>siebter</item>
+        <item>achter</item>
+        <item>neunter</item>
+    </string-array>
+</resources>

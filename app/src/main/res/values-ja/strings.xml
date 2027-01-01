@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">数字スケルトン</string>
+    <string name="back">戻る</string>
+    <string name="close">閉じる</string>
+    <string name="cancel">キャンセル</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="level_easy">初級</string>
+    <string name="level_medium">中級</string>
+    <string name="level_hard">上級</string>
+    <string name="level_expert">超上級</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">問題 %1$d</string>
+    <string name="puzzle_title">%1$s・%2$s</string>
+    <string name="daily_puzzle">今日の問題</string>
+    <string name="home_continue">続きから</string>
+    <string name="home_percent">%1$d%% 記入済み</string>
+    <string name="home_also_started">ほかの途中の問題</string>
+    <string name="home_library">問題集</string>
+    <string name="home_solved_count">%1$d問クリア</string>
+    <string name="home_daily_done">今日はクリア済み</string>
+    <string name="home_numbers">数字 %1$d個</string>
+    <string name="calendar">カレンダー</string>
+    <string name="statistics">記録</string>
+    <string name="settings">設定</string>
+    <string name="how_to_play">遊び方</string>
+    <string name="state_new">未着手</string>
+    <string name="state_started">途中（%1$d%% 記入済み）</string>
+    <string name="state_solved">クリア（ベスト %1$s）</string>
+    <string name="library_all_removed">このページの問題はすべて削除されています。</string>
+    <string name="bring_back_removed">削除した問題を元に戻す</string>
+    <string name="reset_puzzle">最初からやり直す</string>
+    <string name="reset_question">この問題を最初からやり直しますか？</string>
+    <string name="reset_explained">マスは空になります。ベストタイムは残ります。</string>
+    <string name="remove_puzzle">削除</string>
+    <string name="remove_question">この問題を一覧から削除しますか？</string>
+    <string name="remove_explained">記入した内容は消えます。問題はこのページのメニューから元に戻せます。</string>
+    <string name="print_puzzle">印刷</string>
+    <string name="print_four">4問を1ページに印刷</string>
+    <string name="print_solution">解答</string>
+    <string name="print_solutions">解答</string>
+    <string name="print_unavailable">この端末では印刷できません。</string>
+    <string name="undo">元に戻す</string>
+    <string name="redo">やり直す</string>
+    <string name="pencil">鉛筆</string>
+    <string name="pencil_on">鉛筆、オン</string>
+    <string name="pencil_off">鉛筆、オフ</string>
+    <string name="hint">ヒント</string>
+    <string name="erase">消す</string>
+    <string name="keypad">数字キー</string>
+    <string name="number_list">数字リスト</string>
+    <string name="zoom">拡大</string>
+    <string name="check_grid">答え合わせ</string>
+    <string name="ink_pencil">鉛筆をペンに変える</string>
+    <string name="clear_pencil">鉛筆をすべて消す</string>
+    <string name="group_digits">%1$d桁</string>
+    <string name="group_left">残り%1$d</string>
+    <string name="check_good">ここまではすべて正解です。</string>
+    <string name="check_bad">間違った数字：%1$d個。マスに斜線で示しています。</string>
+    <string name="check_empty">まだ記入がありません。</string>
+    <string name="number_does_not_fit">%1$s は、すでに入っている数字と合いません。</string>
+    <string name="number_wrong_length">%1$s には%2$dマスの場所が必要です。</string>
+    <string name="already_solved">この問題はクリア済みです。</string>
+    <string name="hints_left">残りヒント：%1$d</string>
+    <string name="hint_mistake">どこかが間違っています。まず斜線の数字を直してください。ヒントは減っていません。</string>
+    <string name="hint_only_one_of_length">印の付いた場所を見てください。%1$d桁の数字は残り1つだけです。</string>
+    <string name="hint_one_digit">印の付いた場所を見てください。%2$s番目が%1$dの数字は、残りの中に1つだけです。</string>
+    <string name="hint_pattern">印の付いた場所を見てください。%1$s に当てはまる数字は、残りの中に1つだけです。</string>
+    <string name="hint_only_place">印の付いた場所にしか入らない%1$d桁の数字があります。リストとマスの数字を見比べてください。</string>
+    <string name="hint_elimination">印の付いた場所と、そこに交わる場所を見てください。すべての交点で成り立つ数字は1つだけです。</string>
+    <string name="hint_look_ahead">印の付いた場所に残りの数字を1つずつ試してみてください。1つを除いて、すぐに何も入らない交点ができます。</string>
+    <string name="hint_place">数字を入れる</string>
+    <string name="hint_try_myself">自分で入れる</string>
+    <string name="hint_none_left">この問題のヒントを使い切りました。広告を見ると、この問題のヒントが3つ増えます。</string>
+    <string name="watch_ad">広告を見る</string>
+    <string name="no_ad_now">今は広告がありません。このまま続けて、あとでもう一度お試しください。</string>
+    <string name="ad_closed_early">広告が途中で閉じられたため、ヒントは増えていません。</string>
+    <string name="hints_added">ヒントが3つ増えました。</string>
+    <string name="result_title">クリア</string>
+    <string name="result_text">すべての数字が正しい場所に入りました。</string>
+    <string name="result_time">タイム</string>
+    <string name="result_best">ベストタイム</string>
+    <string name="result_new_best">この問題のベストタイムです。</string>
+    <string name="result_hints">使ったヒント</string>
+    <string name="next_puzzle">次の問題へ</string>
+    <string name="to_home">ホームに戻る</string>
+    <string name="previous_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="day_on_time">当日にクリア</string>
+    <string name="day_late">後日クリア</string>
+    <string name="day_started">途中</string>
+    <string name="day_open">未クリア</string>
+    <string name="day_future">まだ遊べません</string>
+    <string name="streak_current">現在の連続日数</string>
+    <string name="streak_best">最長の連続日数</string>
+    <string name="streak_note">週に1日休んでも連続記録は途切れません。</string>
+    <string name="stats_solved">クリアした問題</string>
+    <string name="stats_total_time">合計プレイ時間</string>
+    <string name="stats_hours_minutes">%1$d時間%2$d分</string>
+    <string name="stats_best_times">ベストタイム</string>
+    <string name="stats_none">最初の問題をクリアすると、ここにタイムが表示されます。</string>
+    <string name="settings_reading">見やすさと操作</string>
+    <string name="settings_playing">プレイ</string>
+    <string name="settings_about">このアプリについて</string>
+    <string name="large_print">大きな文字</string>
+    <string name="large_print_detail">マスとリストの数字を大きく太く表示</string>
+    <string name="left_handed">左利き用</string>
+    <string name="left_handed_detail">リストとボタンを左側に配置</string>
+    <string name="high_contrast">ハイコントラスト</string>
+    <string name="theme">外観</string>
+    <string name="theme_system">端末に合わせる</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="mark_conflicts">矛盾を表示</string>
+    <string name="mark_conflicts_detail">リストにない数字や重複した数字の場所を示します</string>
+    <string name="show_timer">タイムを表示</string>
+    <string name="keep_screen_on">プレイ中は画面を消さない</string>
+    <string name="sound">音</string>
+    <string name="vibration">振動</string>
+    <string name="privacy_options">プライバシー オプション</string>
+    <string name="privacy_options_detail">広告とデータに関する選択を変更</string>
+    <string name="privacy_policy">プライバシー ポリシー</string>
+    <string name="licences">ライセンス</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="how_rule">リストの数字は、それぞれタテかヨコの1か所にだけ入ります。答えは必ず1通りです。</string>
+    <string name="how_tap_space">マスの中の印の付いた場所をタップしてください。</string>
+    <string name="how_tap_number">次に、合う数字をタップしてください。候補はリストで印が付いています。</string>
+    <string name="how_other_way">先に数字をタップしても、長押ししてマスまでドラッグしても入れられます。</string>
+    <string name="how_done">よくできました。これだけです。</string>
+    <string name="how_start">遊んでみる</string>
+    <string name="how_again">もう一度練習する</string>
+    <string name="cell_empty">%1$d行%2$d列、空き</string>
+    <string name="cell_digit">%1$d行%2$d列、数字%3$d</string>
+    <string name="cell_printed">%1$s、初期配置</string>
+    <string name="cell_pencil">%1$s、鉛筆</string>
+    <string name="cell_conflict">%1$s、矛盾あり</string>
+    <string name="number_used">%1$s、使用済み</string>
+    <string name="number_pencilled">%1$s、鉛筆で記入</string>
+    <string name="number_possible">%1$s、印の場所に入ります</string>
+    <string name="puzzle_picture">マスの画像</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+    </string-array>
+</resources>

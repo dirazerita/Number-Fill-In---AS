@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Números cruzados</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="more_options">Mais opções</string>
+    <string name="level_easy">Fácil</string>
+    <string name="level_medium">Médio</string>
+    <string name="level_hard">Difícil</string>
+    <string name="level_expert">Especialista</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">Passatempo %1$d</string>
+    <string name="puzzle_title">%1$s, %2$s</string>
+    <string name="daily_puzzle">Passatempo do dia</string>
+    <string name="home_continue">Continuar</string>
+    <string name="home_percent">%1$d%% preenchido</string>
+    <string name="home_also_started">Outros já começados</string>
+    <string name="home_library">Coleção</string>
+    <string name="home_solved_count">%1$d resolvidos</string>
+    <string name="home_daily_done">Resolvido hoje</string>
+    <string name="home_numbers">%1$d números</string>
+    <string name="calendar">Calendário</string>
+    <string name="statistics">Estatísticas</string>
+    <string name="settings">Configurações</string>
+    <string name="how_to_play">Como jogar</string>
+    <string name="state_new">Não começado</string>
+    <string name="state_started">Começado, %1$d%% preenchido</string>
+    <string name="state_solved">Resolvido, melhor tempo %1$s</string>
+    <string name="library_all_removed">Você removeu todos os passatempos desta página.</string>
+    <string name="bring_back_removed">Restaurar passatempos removidos</string>
+    <string name="reset_puzzle">Recomeçar</string>
+    <string name="reset_question">Recomeçar este passatempo?</string>
+    <string name="reset_explained">A grade será esvaziada. Seu melhor tempo continua salvo.</string>
+    <string name="remove_puzzle">Remover</string>
+    <string name="remove_question">Remover este passatempo da lista?</string>
+    <string name="remove_explained">O que você preencheu será apagado. Você pode restaurar o passatempo pelo menu desta página.</string>
+    <string name="print_puzzle">Imprimir</string>
+    <string name="print_four">Imprimir uma página com quatro</string>
+    <string name="print_solution">Solução</string>
+    <string name="print_solutions">Soluções</string>
+    <string name="print_unavailable">A impressão não está disponível neste aparelho.</string>
+    <string name="undo">Desfazer</string>
+    <string name="redo">Refazer</string>
+    <string name="pencil">Lápis</string>
+    <string name="pencil_on">Lápis, ligado</string>
+    <string name="pencil_off">Lápis, desligado</string>
+    <string name="hint">Dica</string>
+    <string name="erase">Apagar</string>
+    <string name="keypad">Teclado</string>
+    <string name="number_list">Lista de números</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_grid">Conferir minha grade</string>
+    <string name="ink_pencil">Passar o lápis a caneta</string>
+    <string name="clear_pencil">Apagar todo o lápis</string>
+    <string name="group_digits">%1$d algarismos</string>
+    <string name="group_left">faltam %1$d</string>
+    <string name="check_good">Até aqui está tudo certo.</string>
+    <string name="check_bad">Algarismos errados: %1$d. Eles estão riscados na grade.</string>
+    <string name="check_empty">Ainda não há nada para conferir.</string>
+    <string name="number_does_not_fit">%1$s não combina com os algarismos que já estão lá.</string>
+    <string name="number_wrong_length">%1$s precisa de um espaço de %2$d quadrinhos.</string>
+    <string name="already_solved">Este passatempo está resolvido.</string>
+    <string name="hints_left">Dicas restantes: %1$d</string>
+    <string name="hint_mistake">Há um erro na grade. Corrija primeiro os algarismos riscados. Nenhuma dica foi gasta.</string>
+    <string name="hint_only_one_of_length">Veja o espaço marcado. Só resta um número de %1$d algarismos.</string>
+    <string name="hint_one_digit">Veja o espaço marcado. Só um número livre tem um %1$d na %2$s posição.</string>
+    <string name="hint_pattern">Veja o espaço marcado. Só um número livre combina com o padrão %1$s.</string>
+    <string name="hint_only_place">Há um número de %1$d algarismos que só cabe em um espaço: o marcado. Compare a lista com os algarismos da grade.</string>
+    <string name="hint_elimination">Veja o espaço marcado e os que o cruzam. Só um número livre tem algarismos possíveis em todos os cruzamentos.</string>
+    <string name="hint_look_ahead">Teste um a um os números livres no espaço marcado. Todos, menos um, logo levam a um cruzamento impossível.</string>
+    <string name="hint_place">Colocar o número</string>
+    <string name="hint_try_myself">Prefiro tentar</string>
+    <string name="hint_none_left">Você usou todas as dicas deste passatempo. Assista a um anúncio e ganhe mais 3 dicas para este passatempo.</string>
+    <string name="watch_ad">Assistir ao anúncio</string>
+    <string name="no_ad_now">Nenhum anúncio está disponível agora. Você pode continuar jogando e tentar mais tarde.</string>
+    <string name="ad_closed_early">O anúncio foi fechado antes do fim, por isso nenhuma dica foi adicionada.</string>
+    <string name="hints_added">3 dicas adicionadas.</string>
+    <string name="result_title">Resolvido</string>
+    <string name="result_text">Cada número está no seu lugar.</string>
+    <string name="result_time">Tempo</string>
+    <string name="result_best">Melhor tempo</string>
+    <string name="result_new_best">É o seu melhor tempo neste passatempo.</string>
+    <string name="result_hints">Dicas usadas</string>
+    <string name="next_puzzle">Próximo passatempo</string>
+    <string name="to_home">Voltar ao início</string>
+    <string name="previous_month">Mês anterior</string>
+    <string name="next_month">Próximo mês</string>
+    <string name="day_on_time">Resolvido no dia</string>
+    <string name="day_late">Resolvido depois</string>
+    <string name="day_started">Começado</string>
+    <string name="day_open">Ainda não resolvido</string>
+    <string name="day_future">Ainda não disponível</string>
+    <string name="streak_current">Sequência atual, em dias</string>
+    <string name="streak_best">Maior sequência, em dias</string>
+    <string name="streak_note">Um dia perdido por semana não quebra a sua sequência.</string>
+    <string name="stats_solved">Passatempos resolvidos</string>
+    <string name="stats_total_time">Tempo total de jogo</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
+    <string name="stats_best_times">Melhores tempos</string>
+    <string name="stats_none">Resolva seu primeiro passatempo e seus tempos aparecerão aqui.</string>
+    <string name="settings_reading">Leitura e manuseio</string>
+    <string name="settings_playing">Jogo</string>
+    <string name="settings_about">Sobre o app</string>
+    <string name="large_print">Letras grandes</string>
+    <string name="large_print_detail">Algarismos maiores e mais fortes na grade e na lista</string>
+    <string name="left_handed">Para canhotos</string>
+    <string name="left_handed_detail">Coloca a lista e as ferramentas à esquerda</string>
+    <string name="high_contrast">Alto contraste</string>
+    <string name="theme">Aparência</string>
+    <string name="theme_system">Igual ao aparelho</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="mark_conflicts">Marcar conflitos</string>
+    <string name="mark_conflicts_detail">Mostra espaços cujo número não está na lista ou se repete</string>
+    <string name="show_timer">Mostrar o tempo</string>
+    <string name="keep_screen_on">Manter a tela ligada durante o jogo</string>
+    <string name="sound">Som</string>
+    <string name="vibration">Vibração</string>
+    <string name="privacy_options">Opções de privacidade</string>
+    <string name="privacy_options_detail">Alterar sua escolha sobre anúncios e dados</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="licences">Licenças</string>
+    <string name="version">Versão %1$s</string>
+    <string name="how_rule">Cada número da lista cabe em um único lugar da grade, na horizontal ou na vertical. Sempre há uma única solução.</string>
+    <string name="how_tap_space">Toque no espaço marcado na grade.</string>
+    <string name="how_tap_number">Agora toque no número que combina. Os possíveis estão marcados na lista.</string>
+    <string name="how_other_way">Você também pode tocar primeiro em um número, ou segurá-lo e arrastá-lo até a grade.</string>
+    <string name="how_done">Muito bem. É só isso.</string>
+    <string name="how_start">Começar a jogar</string>
+    <string name="how_again">Praticar de novo</string>
+    <string name="cell_empty">Linha %1$d, coluna %2$d, vazia</string>
+    <string name="cell_digit">Linha %1$d, coluna %2$d, algarismo %3$d</string>
+    <string name="cell_printed">%1$s, impresso</string>
+    <string name="cell_pencil">%1$s, a lápis</string>
+    <string name="cell_conflict">%1$s, conflito</string>
+    <string name="number_used">%1$s, usado</string>
+    <string name="number_pencilled">%1$s, a lápis</string>
+    <string name="number_possible">%1$s, cabe no espaço marcado</string>
+    <string name="puzzle_picture">Imagem da grade</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>primeira</item>
+        <item>segunda</item>
+        <item>terceira</item>
+        <item>quarta</item>
+        <item>quinta</item>
+        <item>sexta</item>
+        <item>sétima</item>
+        <item>oitava</item>
+        <item>nona</item>
+    </string-array>
+</resources>

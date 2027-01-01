@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nombres à placer</string>
+    <string name="back">Retour</string>
+    <string name="close">Fermer</string>
+    <string name="cancel">Annuler</string>
+    <string name="more_options">Plus d’options</string>
+    <string name="level_easy">Facile</string>
+    <string name="level_medium">Moyen</string>
+    <string name="level_hard">Difficile</string>
+    <string name="level_expert">Expert</string>
+    <string name="size_label">%1$d × %1$d</string>
+    <string name="puzzle_number">Grille %1$d</string>
+    <string name="puzzle_title">%1$s, %2$s</string>
+    <string name="daily_puzzle">Grille du jour</string>
+    <string name="home_continue">Continuer</string>
+    <string name="home_percent">Remplie à %1$d %%</string>
+    <string name="home_also_started">Autres grilles commencées</string>
+    <string name="home_library">Toutes les grilles</string>
+    <string name="home_solved_count">%1$d terminées</string>
+    <string name="home_daily_done">Terminée aujourd’hui</string>
+    <string name="home_numbers">%1$d nombres</string>
+    <string name="calendar">Calendrier</string>
+    <string name="statistics">Statistiques</string>
+    <string name="settings">Réglages</string>
+    <string name="how_to_play">Règles du jeu</string>
+    <string name="state_new">Pas commencée</string>
+    <string name="state_started">Commencée, remplie à %1$d %%</string>
+    <string name="state_solved">Terminée, meilleur temps %1$s</string>
+    <string name="library_all_removed">Vous avez retiré toutes les grilles de cette page.</string>
+    <string name="bring_back_removed">Rétablir les grilles retirées</string>
+    <string name="reset_puzzle">Recommencer</string>
+    <string name="reset_question">Recommencer cette grille ?</string>
+    <string name="reset_explained">La grille sera vidée. Votre meilleur temps est conservé.</string>
+    <string name="remove_puzzle">Retirer</string>
+    <string name="remove_question">Retirer cette grille de la liste ?</string>
+    <string name="remove_explained">Vos réponses seront effacées. Vous pourrez rétablir la grille depuis le menu de cette page.</string>
+    <string name="print_puzzle">Imprimer</string>
+    <string name="print_four">Imprimer une page de quatre grilles</string>
+    <string name="print_solution">Solution</string>
+    <string name="print_solutions">Solutions</string>
+    <string name="print_unavailable">L’impression n’est pas disponible sur cet appareil.</string>
+    <string name="undo">Annuler</string>
+    <string name="redo">Rétablir</string>
+    <string name="pencil">Crayon</string>
+    <string name="pencil_on">Crayon, activé</string>
+    <string name="pencil_off">Crayon, désactivé</string>
+    <string name="hint">Indice</string>
+    <string name="erase">Effacer</string>
+    <string name="keypad">Clavier</string>
+    <string name="number_list">Liste des nombres</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_grid">Vérifier ma grille</string>
+    <string name="ink_pencil">Passer le crayon à l’encre</string>
+    <string name="clear_pencil">Effacer tout le crayon</string>
+    <string name="group_digits">%1$d chiffres</string>
+    <string name="group_left">reste %1$d</string>
+    <string name="check_good">Tout est juste jusqu’ici.</string>
+    <string name="check_bad">Chiffres faux : %1$d. Ils sont barrés dans la grille.</string>
+    <string name="check_empty">Il n’y a encore rien à vérifier.</string>
+    <string name="number_does_not_fit">%1$s ne va pas avec les chiffres déjà en place.</string>
+    <string name="number_wrong_length">%1$s demande un emplacement de %2$d cases.</string>
+    <string name="already_solved">Cette grille est terminée.</string>
+    <string name="hints_left">Indices restants : %1$d</string>
+    <string name="hint_mistake">Il y a une erreur dans la grille. Corrigez d’abord les chiffres barrés. Aucun indice n’a été utilisé.</string>
+    <string name="hint_only_one_of_length">Regardez l’emplacement marqué. Il ne reste qu’un seul nombre à %1$d chiffres.</string>
+    <string name="hint_one_digit">Regardez l’emplacement marqué. Un seul nombre libre a un %1$d en %2$s position.</string>
+    <string name="hint_pattern">Regardez l’emplacement marqué. Un seul nombre libre correspond au modèle %1$s.</string>
+    <string name="hint_only_place">Un nombre à %1$d chiffres ne peut aller qu’à un seul endroit : l’emplacement marqué. Comparez la liste avec les chiffres de la grille.</string>
+    <string name="hint_elimination">Regardez l’emplacement marqué et ceux qui le croisent. Un seul nombre libre a des chiffres possibles à chaque croisement.</string>
+    <string name="hint_look_ahead">Essayez un par un les nombres libres dans l’emplacement marqué. Tous sauf un mènent vite à un croisement impossible.</string>
+    <string name="hint_place">Placer le nombre</string>
+    <string name="hint_try_myself">Je le fais moi-même</string>
+    <string name="hint_none_left">Vous avez utilisé tous les indices de cette grille. Regardez une publicité pour obtenir 3 indices de plus pour cette grille.</string>
+    <string name="watch_ad">Regarder la publicité</string>
+    <string name="no_ad_now">Aucune publicité n’est disponible pour le moment. Vous pouvez continuer et réessayer plus tard.</string>
+    <string name="ad_closed_early">La publicité a été fermée avant la fin, aucun indice n’a été ajouté.</string>
+    <string name="hints_added">3 indices ajoutés.</string>
+    <string name="result_title">Grille terminée</string>
+    <string name="result_text">Chaque nombre est à sa place.</string>
+    <string name="result_time">Temps</string>
+    <string name="result_best">Meilleur temps</string>
+    <string name="result_new_best">C’est votre meilleur temps pour cette grille.</string>
+    <string name="result_hints">Indices utilisés</string>
+    <string name="next_puzzle">Grille suivante</string>
+    <string name="to_home">Retour à l’accueil</string>
+    <string name="previous_month">Mois précédent</string>
+    <string name="next_month">Mois suivant</string>
+    <string name="day_on_time">Terminée le jour même</string>
+    <string name="day_late">Terminée plus tard</string>
+    <string name="day_started">Commencée</string>
+    <string name="day_open">Pas encore terminée</string>
+    <string name="day_future">Pas encore disponible</string>
+    <string name="streak_current">Série en cours, en jours</string>
+    <string name="streak_best">Plus longue série, en jours</string>
+    <string name="streak_note">Un jour manqué par semaine n’interrompt pas votre série.</string>
+    <string name="stats_solved">Grilles terminées</string>
+    <string name="stats_total_time">Temps de jeu total</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
+    <string name="stats_best_times">Meilleurs temps</string>
+    <string name="stats_none">Terminez votre première grille et vos temps s’afficheront ici.</string>
+    <string name="settings_reading">Lecture et prise en main</string>
+    <string name="settings_playing">Jeu</string>
+    <string name="settings_about">À propos</string>
+    <string name="large_print">Gros caractères</string>
+    <string name="large_print_detail">Chiffres plus grands et plus gras dans la grille et la liste</string>
+    <string name="left_handed">Gaucher</string>
+    <string name="left_handed_detail">Place la liste et les outils à gauche</string>
+    <string name="high_contrast">Contraste élevé</string>
+    <string name="theme">Apparence</string>
+    <string name="theme_system">Comme l’appareil</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="mark_conflicts">Signaler les conflits</string>
+    <string name="mark_conflicts_detail">Indique les emplacements dont le nombre n’est pas dans la liste ou sert deux fois</string>
+    <string name="show_timer">Afficher le temps</string>
+    <string name="keep_screen_on">Garder l’écran allumé pendant le jeu</string>
+    <string name="sound">Son</string>
+    <string name="vibration">Vibration</string>
+    <string name="privacy_options">Options de confidentialité</string>
+    <string name="privacy_options_detail">Modifier votre choix sur les publicités et les données</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="licences">Licences</string>
+    <string name="version">Version %1$s</string>
+    <string name="how_rule">Chaque nombre de la liste va à un seul endroit de la grille, horizontalement ou verticalement. Il y a toujours une solution unique.</string>
+    <string name="how_tap_space">Touchez l’emplacement marqué dans la grille.</string>
+    <string name="how_tap_number">Touchez maintenant le nombre qui convient. Les nombres possibles sont marqués dans la liste.</string>
+    <string name="how_other_way">Vous pouvez aussi toucher d’abord un nombre, ou le maintenir et le glisser dans la grille.</string>
+    <string name="how_done">Bravo. Vous savez tout.</string>
+    <string name="how_start">Commencer à jouer</string>
+    <string name="how_again">S’entraîner encore</string>
+    <string name="cell_empty">Ligne %1$d, colonne %2$d, vide</string>
+    <string name="cell_digit">Ligne %1$d, colonne %2$d, chiffre %3$d</string>
+    <string name="cell_printed">%1$s, imprimé</string>
+    <string name="cell_pencil">%1$s, au crayon</string>
+    <string name="cell_conflict">%1$s, conflit</string>
+    <string name="number_used">%1$s, utilisé</string>
+    <string name="number_pencilled">%1$s, au crayon</string>
+    <string name="number_possible">%1$s, convient à l’emplacement marqué</string>
+    <string name="puzzle_picture">Aperçu de la grille</string>
+    <!-- Used in hint_one_digit: "has a 7 in the third position". -->
+    <string-array name="ordinals">
+        <item>première</item>
+        <item>deuxième</item>
+        <item>troisième</item>
+        <item>quatrième</item>
+        <item>cinquième</item>
+        <item>sixième</item>
+        <item>septième</item>
+        <item>huitième</item>
+        <item>neuvième</item>
+    </string-array>
+</resources>
