@@ -138,7 +138,7 @@ Mistakes that the tests found, all fixed: quick moves could be stored out of ord
 
 Before publishing, this exact file passed the unit tests and lint of its commit, and on an Android 16 emulator the five end-to-end tests twice (network on, airplane mode) and the sample banner test ([run](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53287714376)).
 
-After publishing it was downloaded without signing in. Checksum, package name and version are right. The first install check failed: on that one emulator the test could not see the app for any of its five tests. The log shows no crash of the app, and the cause was not found. The same file then passed on fresh emulators: three of three in the [second round](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53289191467), 15 of 15 tests.
+After publishing it was downloaded without signing in. Checksum, package name and version are right. The first install check failed: on that one emulator the test could not see the app for any of its five tests. The log shows no crash of the app, and the cause was not found. The same file then passed on fresh emulators: six of six, 30 of 30 tests ([round 1](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53289191467), [round 2](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53289860029)).
 
 It is bigger than the Play build (4.9 MB) because it is not shrunk.
 
