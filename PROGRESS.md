@@ -130,6 +130,18 @@ On the emulator the tests first failed for reasons of their own (they read the s
 
 Mistakes that the tests found, all fixed: quick moves could be stored out of order; text was black on the dark page; the release shrinker stopped on a class that Play's review library does not ship; day numbers, level tabs and some words were cut off at 200% font.
 
+## Releases
+
+| Tag | What | File | SHA-256 |
+| --- | --- | --- | --- |
+| [v1.0.0-test.1](https://github.com/dirazerita/Number-Fill-In---AS/releases/tag/v1.0.0-test.1), 2 January 2027, pre-release | Test APK with Google's sample ads, not for Play. Built from `b35e143`, build type `benchmark`, signed with a throwaway debug key, so the next one needs an uninstall first | `number-fill-in-1.0.0-test.1.apk`, 18,055,998 bytes | `0191e70903bd5be21e86b901bbced521703a2cd479dcc5f8c6e64a38ef452ea5` |
+
+Before publishing, this exact file passed the unit tests and lint of its commit, and on an Android 16 emulator the five end-to-end tests twice (network on, airplane mode) and the sample banner test ([run](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53287714376)).
+
+After publishing it was downloaded without signing in. Checksum, package name and version are right. The first install check failed: on that one emulator the test could not see the app for any of its five tests. The log shows no crash of the app, and the cause was not found. The same file then passed on fresh emulators: three of three in the [second round](https://github.com/dirazerita/Number-Fill-In---AS/actions/runs/53289191467), 15 of 15 tests.
+
+It is bigger than the Play build (4.9 MB) because it is not shrunk.
+
 ## Acceptance criteria
 
 | Criterion | Met | Evidence |
@@ -173,5 +185,6 @@ Only you can do or decide these. Nothing else is waiting.
 **To know**
 
 11. This repository is public. It holds no keys, but anyone can read the source. Change it under Settings on GitHub if you do not want that.
-12. The work is on the branch `claude/number-fill-in-jycab8`. The repository has no `main` branch yet.
-13. The first build writes the database schema to `core/data/schemas`. Commit that file, because later database changes need it for their migrations.
+12. Release `v1.0.0-test.1` is for trying the app. The Play version still needs numbers 6 to 10.
+13. The work is on the branch `claude/number-fill-in-jycab8`. The repository has no `main` branch yet.
+14. The first build writes the database schema to `core/data/schemas`. Commit that file, because later database changes need it for their migrations.

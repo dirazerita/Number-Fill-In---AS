@@ -32,6 +32,8 @@ gradlew assembleRelease bundleRelease        (needs the owner's values, see OPEN
 - `ci.yml`: fresh clone with only `sdk.dir`, `clean assembleDebug`, configuration cache, lint, all unit, Compose and screenshot tests.
 - `release-check.yml`: refuses a release without values, builds one with a throwaway key and made-up ad IDs, looks inside it, and runs the `:device` tests on an emulator.
 - `pictures.yml`: a commit message with `[record]` records the reference pictures again and commits them. Look at them before you trust them. They are drawn on Linux, so `-Pscreenshots=verify` can report small differences on Windows. A plain `gradlew test` does not compare pictures.
+- `publish-test-apk.yml`: a commit message with `[publish]` tests and publishes the test APK as a GitHub pre-release. Raise `TAG` and `FILE` there and in `check-published-apk.yml`, the `versionNameSuffix` of `benchmark`, and add `release/notes-<tag>.md` first.
+- `check-published-apk.yml`: downloads the published APK and uses it on three emulators. Alone with `[check-release]`.
 
 ## Conventions
 
