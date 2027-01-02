@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.junit.Assert.assertNotNull
 import org.junit.Test
@@ -22,8 +23,10 @@ class AdsTest {
         app.openFirstPuzzle()
         val sample = Pattern.compile(".*\\btest (ad|mode).*", Pattern.CASE_INSENSITIVE or Pattern.DOTALL)
         val ad = app.device.wait(Until.findObject(By.text(sample)), 40_000) ?: app.device.findObject(By.desc(sample))
-        val seen = app.device.findObjects(By.pkg(APP)).mapNotNull { it.text ?: it.contentDescription }.filterNot { it.startsWith("Row ") }.takeLast(25)
-        InstrumentationRegistry.getInstrumentation().sendStatus(0, Bundle().apply { putString("seen", "RESULT banner: ${ad?.text ?: ad?.contentDescription}, screen: $seen") })
+        // The ad keeps changing its own views, so a view can be gone before its words are read.
+        fun words(view: UiObject2?) = runCatching { view?.let { it.text ?: it.contentDescription } }.getOrNull()
+        val seen = app.device.findObjects(By.pkg(APP)).mapNotNull(::words).filterNot { it.startsWith("Row ") }.takeLast(25)
+        InstrumentationRegistry.getInstrumentation().sendStatus(0, Bundle().apply { putString("seen", "RESULT banner: ${words(ad)}, screen: $seen") })
         assertNotNull("No sample ad. Seen: $seen", ad)
     }
 }
