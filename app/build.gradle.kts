@@ -82,7 +82,9 @@ android {
             if (ownerValue("RELEASE_STORE_FILE").isNotEmpty()) signingConfig = signingConfigs.getByName("release")
         }
         // Like a release, but readable and with Google's sample ads. Used by :device to record the baseline profile.
+        // The test APK on GitHub Releases is this build too, so its version says what it is.
         create("benchmark") {
+            versionNameSuffix = "-test.1"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
             adIds.forEach { (name, sample) -> buildConfigField("String", name, "\"$sample\"") }
