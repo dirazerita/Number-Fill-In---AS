@@ -20,6 +20,10 @@ mkdir -p "$out"
 adb pull "$folder/." "$out" || true
 # The exit code of "am instrument" is always 0, so read its words.
 if ! grep -q "^OK (" /tmp/instrument.txt; then
+  echo "---- what is on the screen ----"
+  adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp|isKeyguardShowing|mDreamingLockscreen" || true
+  adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -oE '(text|package)="[^"]+"' | sort | uniq -c | head -40 || true
+  adb logcat -d -v brief | grep -E "ANR in|Not responding|am_anr|Reason:|has died|lowmemorykiller" | tail -20 || true
   echo "---- device log ----"
   adb logcat -d -v brief "*:W" | grep -iE "numberfillin|AndroidRuntime|FATAL" | tail -150 || true
   exit 1
